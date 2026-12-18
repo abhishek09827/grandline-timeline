@@ -1,4 +1,4 @@
-import { Compass, Download, Film, RotateCcw, Shield, ShieldAlert, Upload } from 'lucide-react';
+import { Compass, Download, RotateCcw, Shield, ShieldAlert, Upload } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { UserProgress } from '../types/timeline';
 
@@ -49,52 +49,80 @@ export function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ocean-border/80 bg-ocean-deep/85 backdrop-blur-md">
+    <header
+      className="sticky top-0 z-40 border-b backdrop-blur-md"
+      style={{
+        backgroundColor: 'rgba(7, 15, 28, 0.88)',
+        borderColor: 'var(--border)',
+      }}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <a href="#top" className="flex items-center gap-3 min-w-0 group">
-          <div className="w-9 h-9 rounded-lg bg-ocean-panel border border-gold/50 flex items-center justify-center shrink-0 gold-glow group-hover:border-gold-bright transition-colors">
-            <svg className="w-6 h-6" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <circle cx="24" cy="24" r="18" stroke="#d4af37" strokeWidth="2" />
-              <polygon points="24,6 28,22 24,24 20,22" fill="#f5c542" />
-              <polygon points="24,42 28,26 24,24 20,26" fill="#38bdf8" />
-              <circle cx="24" cy="24" r="3" fill="#f3e5ab" />
+        {/* Left: Logo (Cinzel) + Tagline */}
+        <a href="#top" className="flex items-center gap-3 min-w-0 min-h-[44px]">
+          <div
+            className="w-9 h-9 rounded-lg border flex items-center justify-center shrink-0"
+            style={{
+              backgroundColor: 'var(--surface-2)',
+              borderColor: 'var(--border)',
+            }}
+          >
+            <svg className="w-5 h-5" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="18" stroke="var(--gold)" strokeWidth="2" />
+              <polygon points="24,6 28,22 24,24 20,22" fill="var(--gold)" />
+              <polygon points="24,42 28,26 24,24 20,26" fill="var(--info)" />
+              <circle cx="24" cy="24" r="3" fill="var(--text)" />
             </svg>
           </div>
           <div className="truncate">
-            <div className="font-display font-bold tracking-wider text-sm sm:text-base text-parchment leading-tight truncate">
+            <div
+              className="font-display font-bold tracking-wider text-sm sm:text-base leading-tight truncate"
+              style={{ color: 'var(--text)' }}
+            >
               GRANDLINE TIMELINE
             </div>
-            <div className="text-[11px] text-ocean-sky tracking-wide uppercase">
+            <div
+              className="text-[11px] font-medium truncate"
+              style={{ color: 'var(--text-muted)' }}
+            >
               Every Episode. Every Adventure.
             </div>
           </div>
         </a>
 
-        <nav className="hidden md:flex items-center gap-6 text-sm text-slate-300">
-          <a href="#story-buildup" className="hover:text-gold-bright transition-colors">
+        {/* Center: Clean Nav */}
+        <nav
+          aria-label="Primary"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          <a href="#story-buildup" className="hover:text-[var(--info-text)] transition-colors py-2">
             Story Buildup
           </a>
-          <a href="#crews" className="hover:text-gold-bright transition-colors">
+          <a href="#crews" className="hover:text-[var(--info-text)] transition-colors py-2">
             Crews
           </a>
-          <a href="#sagas" className="hover:text-gold-bright transition-colors">
+          <a href="#sagas" className="hover:text-[var(--info-text)] transition-colors py-2">
             Sagas
           </a>
-          <a href="#timeline" className="hover:text-gold-bright transition-colors">
+          <a href="#timeline" className="hover:text-[var(--info-text)] transition-colors py-2">
             Timeline
           </a>
-          <a
-            href="#movies-specials"
-            className="hover:text-gold-bright transition-colors flex items-center gap-1.5"
-          >
-            <Film className="w-3.5 h-3.5 text-gold" />
+          <a href="#movies-specials" className="hover:text-[var(--info-text)] transition-colors py-2">
             Movies &amp; Specials
           </a>
         </nav>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        {/* Right: Two Quiet Pills */}
+        <div className="flex items-center gap-2 shrink-0">
           {importStatus && (
-            <span className="hidden sm:inline text-xs text-gold-bright bg-ocean-panel border border-gold/40 px-2.5 py-1 rounded">
+            <span
+              className="hidden sm:inline text-xs font-medium px-2.5 py-1 rounded-full border"
+              style={{
+                backgroundColor: 'var(--surface-2)',
+                borderColor: 'var(--border)',
+                color: 'var(--text)',
+              }}
+            >
               {importStatus}
             </span>
           )}
@@ -107,16 +135,25 @@ export function Navbar({
                 ? 'Spoiler Shield Active: Unwatched episodes ahead of your progress are masked'
                 : 'Spoiler Shield Off: All episode details visible'
             }
-            className={`px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer ${
+            className="min-h-[44px] px-3.5 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            style={
               spoilerProtection
-                ? 'bg-canon/20 border-canon/60 text-emerald-300 hover:bg-canon/30'
-                : 'bg-ocean-panel border-ocean-border text-slate-400 hover:text-slate-200'
-            }`}
+                ? {
+                    backgroundColor: 'var(--success-soft)',
+                    borderColor: 'var(--success)',
+                    color: 'var(--success-text)',
+                  }
+                : {
+                    backgroundColor: 'var(--surface-2)',
+                    borderColor: 'var(--border)',
+                    color: 'var(--text-muted)',
+                  }
+            }
           >
             {spoilerProtection ? (
-              <Shield className="w-3.5 h-3.5" />
+              <Shield className="w-3.5 h-3.5 shrink-0" />
             ) : (
-              <ShieldAlert className="w-3.5 h-3.5 text-amber-400" />
+              <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
             )}
             <span className="hidden sm:inline">
               {spoilerProtection ? 'Spoiler Shield: ON' : 'Spoiler Shield: OFF'}
@@ -127,31 +164,39 @@ export function Navbar({
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
-              className="px-3 py-1.5 rounded-lg border border-ocean-border bg-ocean-panel hover:border-gold/50 text-xs font-medium text-parchment flex items-center gap-1.5 transition-all cursor-pointer"
+              aria-expanded={menuOpen}
+              className="min-h-[44px] px-3.5 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+              style={{
+                backgroundColor: 'var(--surface-2)',
+                borderColor: 'var(--border)',
+                color: 'var(--text)',
+              }}
             >
-              <Compass className="w-3.5 h-3.5 text-gold" />
+              <Compass className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--info)' }} />
               <span className="hidden sm:inline">Logbook</span>
             </button>
 
             {menuOpen && (
-              <div className="absolute right-0 mt-2 w-52 rounded-lg bg-ocean-panel border border-ocean-border shadow-2xl py-1.5 z-50">
+              <div className="absolute right-0 mt-2 w-56 surface-card py-1.5 z-50">
                 <button
                   type="button"
                   onClick={handleExport}
-                  className="w-full px-3.5 py-2 text-left text-xs text-slate-200 hover:bg-ocean-navy flex items-center gap-2 cursor-pointer"
+                  className="w-full min-h-[44px] px-3.5 py-2 text-left text-xs font-medium flex items-center gap-2 cursor-pointer hover:bg-[var(--surface-2)]"
+                  style={{ color: 'var(--text)' }}
                 >
-                  <Download className="w-3.5 h-3.5 text-ocean-sky" />
+                  <Download className="w-3.5 h-3.5" style={{ color: 'var(--info)' }} />
                   Export Progress (JSON)
                 </button>
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full px-3.5 py-2 text-left text-xs text-slate-200 hover:bg-ocean-navy flex items-center gap-2 cursor-pointer"
+                  className="w-full min-h-[44px] px-3.5 py-2 text-left text-xs font-medium flex items-center gap-2 cursor-pointer hover:bg-[var(--surface-2)]"
+                  style={{ color: 'var(--text)' }}
                 >
-                  <Upload className="w-3.5 h-3.5 text-gold" />
+                  <Upload className="w-3.5 h-3.5" style={{ color: 'var(--info)' }} />
                   Import Progress (JSON)
                 </button>
-                <div className="my-1 border-t border-ocean-border" />
+                <div className="my-1 border-t" style={{ borderColor: 'var(--border)' }} />
                 <button
                   type="button"
                   onClick={() => {
@@ -160,7 +205,8 @@ export function Navbar({
                     }
                     setMenuOpen(false);
                   }}
-                  className="w-full px-3.5 py-2 text-left text-xs text-rose-300 hover:bg-ocean-navy flex items-center gap-2 cursor-pointer"
+                  className="w-full min-h-[44px] px-3.5 py-2 text-left text-xs font-medium flex items-center gap-2 cursor-pointer hover:bg-[var(--surface-2)]"
+                  style={{ color: 'var(--text-muted)' }}
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Reset Logbook
