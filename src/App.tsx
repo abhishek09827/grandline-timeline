@@ -7,6 +7,7 @@ import { HeroSection } from './components/HeroSection';
 import { MoviesSection } from './components/MoviesSection';
 import { Navbar } from './components/Navbar';
 import { SagaNavigator } from './components/SagaNavigator';
+import { SponsorRail } from './components/SponsorRail';
 import { StoryBuildup } from './components/StoryBuildup';
 import { TimelineControls } from './components/TimelineControls';
 import { VoyageToast, type ToastPayload } from './components/VoyageToast';
@@ -126,110 +127,118 @@ export function App() {
           }}
         />
 
-        <StoryBuildup onSelectSaga={setSelectedSagaId} />
+        <div className="max-w-[1680px] mx-auto px-4 sm:px-6 flex justify-center gap-6">
+          <SponsorRail side="left" />
 
-        <CrewShowcase onJumpToEpisode={handleJumpToEpisode} />
+          <div className="flex-1 min-w-0">
+            <StoryBuildup onSelectSaga={setSelectedSagaId} />
 
-        <SagaNavigator
-          selectedSagaId={selectedSagaId}
-          onSelectSaga={setSelectedSagaId}
-          watchedSet={watchedSet}
-          canonOnlyMode={canonOnlyMode}
-          onMarkSaga={(start, end, markWatched) => {
-            markEpisodeRange(start, end, markWatched, canonOnlyMode);
-            if (markWatched) {
-              showCelebration({
-                kind: 'saga',
-                title: 'Saga Completed!',
-                subtitle: `Episodes ${start}–${end} stamped in your Logbook!`,
-                image: 'assets/drive/characters/luffy.png',
-              });
-            }
-          }}
-        />
+            <CrewShowcase onJumpToEpisode={handleJumpToEpisode} />
 
-        <section
-          id="timeline"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t space-y-6"
-          style={{ borderColor: 'var(--border-subtle)' }}
-        >
-          <div className="space-y-2">
-            <div
-              className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider"
-              style={{ color: 'var(--info-text)' }}
+            <SagaNavigator
+              selectedSagaId={selectedSagaId}
+              onSelectSaga={setSelectedSagaId}
+              watchedSet={watchedSet}
+              canonOnlyMode={canonOnlyMode}
+              onMarkSaga={(start, end, markWatched) => {
+                markEpisodeRange(start, end, markWatched, canonOnlyMode);
+                if (markWatched) {
+                  showCelebration({
+                    kind: 'saga',
+                    title: 'Saga Completed!',
+                    subtitle: `Episodes ${start}–${end} stamped in your Logbook!`,
+                    image: 'assets/drive/characters/luffy.png',
+                  });
+                }
+              }}
+            />
+
+            <section
+              id="timeline"
+              className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t space-y-6"
+              style={{ borderColor: 'var(--border-subtle)' }}
             >
-              <Compass className="w-3.5 h-3.5" />
-              <span>Episode Log</span>
-            </div>
-            <h2
-              className="text-2xl sm:text-3xl font-bold tracking-tight"
-              style={{ color: 'var(--text)' }}
-            >
-              Chronological Episode &amp; Arc Timeline
-            </h2>
-            <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-              Expand any arc to track individual episodes, inspect canon/filler tags, and
-              follow movie placement along the Grand Line.
-            </p>
+              <div className="space-y-2">
+                <div
+                  className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider"
+                  style={{ color: 'var(--info-text)' }}
+                >
+                  <Compass className="w-3.5 h-3.5" />
+                  <span>Episode Log</span>
+                </div>
+                <h2
+                  className="text-2xl sm:text-3xl font-bold tracking-tight"
+                  style={{ color: 'var(--text)' }}
+                >
+                  Chronological Episode &amp; Arc Timeline
+                </h2>
+                <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+                  Expand any arc to track individual episodes, inspect canon/filler tags, and
+                  follow movie placement along the Grand Line.
+                </p>
+              </div>
+
+              <TimelineControls
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                contentFilter={contentFilter}
+                onContentFilterChange={setContentFilter}
+                watchOrderMode={progress.watchOrderMode}
+                onWatchOrderChange={setWatchOrderMode}
+                milestonesOnly={milestonesOnly}
+                onToggleMilestonesOnly={() => setMilestonesOnly((v) => !v)}
+                onJumpToEpisode={handleJumpToEpisode}
+                maxEpisode={TOTAL_EPISODES}
+              />
+
+              <ArcTimeline
+                selectedSagaId={selectedSagaId}
+                searchQuery={searchQuery}
+                contentFilter={contentFilter}
+                watchOrderMode={progress.watchOrderMode}
+                milestonesOnly={milestonesOnly}
+                watchedSet={watchedSet}
+                watchedMoviesSet={watchedMoviesSet}
+                spoilerProtection={progress.spoilerProtection}
+                highestWatchedEpisode={highestWatchedEpisode}
+                focusedArcId={focusedArcId}
+                currentEpisodeNumber={nextUnwatchedEpisode?.number ?? null}
+                onToggleEpisode={handleToggleEpisodeWithToast}
+                onMarkArc={(start, end, watched) => {
+                  markEpisodeRange(start, end, watched, canonOnlyMode);
+                  if (watched) {
+                    showCelebration({
+                      kind: 'arc',
+                      title: 'Arc Cleared!',
+                      subtitle: `Episodes ${start}–${end} marked watched!`,
+                      image: 'assets/drive/jolly-rogers/straw-hat-pirates.png',
+                    });
+                  }
+                }}
+                onToggleMovie={handleToggleMovieWithToast}
+                onOpenEpisode={(ep) => {
+                  setActiveMovie(null);
+                  setActiveEpisode(ep);
+                }}
+                onOpenMovie={(m) => {
+                  setActiveEpisode(null);
+                  setActiveMovie(m);
+                }}
+              />
+            </section>
+
+            <MoviesSection
+              watchedMoviesSet={watchedMoviesSet}
+              onToggleMovie={handleToggleMovieWithToast}
+              onOpenMovie={(m) => {
+                setActiveEpisode(null);
+                setActiveMovie(m);
+              }}
+            />
           </div>
 
-          <TimelineControls
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-            contentFilter={contentFilter}
-            onContentFilterChange={setContentFilter}
-            watchOrderMode={progress.watchOrderMode}
-            onWatchOrderChange={setWatchOrderMode}
-            milestonesOnly={milestonesOnly}
-            onToggleMilestonesOnly={() => setMilestonesOnly((v) => !v)}
-            onJumpToEpisode={handleJumpToEpisode}
-            maxEpisode={TOTAL_EPISODES}
-          />
-
-          <ArcTimeline
-            selectedSagaId={selectedSagaId}
-            searchQuery={searchQuery}
-            contentFilter={contentFilter}
-            watchOrderMode={progress.watchOrderMode}
-            milestonesOnly={milestonesOnly}
-            watchedSet={watchedSet}
-            watchedMoviesSet={watchedMoviesSet}
-            spoilerProtection={progress.spoilerProtection}
-            highestWatchedEpisode={highestWatchedEpisode}
-            focusedArcId={focusedArcId}
-            currentEpisodeNumber={nextUnwatchedEpisode?.number ?? null}
-            onToggleEpisode={handleToggleEpisodeWithToast}
-            onMarkArc={(start, end, watched) => {
-              markEpisodeRange(start, end, watched, canonOnlyMode);
-              if (watched) {
-                showCelebration({
-                  kind: 'arc',
-                  title: 'Arc Cleared!',
-                  subtitle: `Episodes ${start}–${end} marked watched!`,
-                  image: 'assets/drive/jolly-rogers/straw-hat-pirates.png',
-                });
-              }
-            }}
-            onToggleMovie={handleToggleMovieWithToast}
-            onOpenEpisode={(ep) => {
-              setActiveMovie(null);
-              setActiveEpisode(ep);
-            }}
-            onOpenMovie={(m) => {
-              setActiveEpisode(null);
-              setActiveMovie(m);
-            }}
-          />
-        </section>
-
-        <MoviesSection
-          watchedMoviesSet={watchedMoviesSet}
-          onToggleMovie={handleToggleMovieWithToast}
-          onOpenMovie={(m) => {
-            setActiveEpisode(null);
-            setActiveMovie(m);
-          }}
-        />
+          <SponsorRail side="right" />
+        </div>
       </main>
 
       <footer
