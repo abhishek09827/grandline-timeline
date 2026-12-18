@@ -1,5 +1,5 @@
 import { Compass, Download, RotateCcw, Shield, ShieldAlert, Upload } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { UserProgress } from '../types/timeline';
 
 interface NavbarProps {
@@ -10,6 +10,14 @@ interface NavbarProps {
   onResetProgress: () => void;
 }
 
+const NAV_ITEMS = [
+  { id: 'story-buildup', label: 'Story Buildup' },
+  { id: 'crews', label: 'Crews' },
+  { id: 'sagas', label: 'Sagas' },
+  { id: 'timeline', label: 'Timeline' },
+  { id: 'movies-specials', label: 'Movies & Specials' },
+];
+
 export function Navbar({
   spoilerProtection,
   onToggleSpoiler,
@@ -19,7 +27,38 @@ export function Navbar({
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [importStatus, setImportStatus] = useState<string | null>(null);
+  const [activeSection, setActiveSection] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const ids = NAV_ITEMS.map((item) => item.id);
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-25% 0px -55% 0px',
+        threshold: 0,
+      }
+    );
+
+    for (const el of elements) {
+      observer.observe(el);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   const handleExport = () => {
     const blob = new Blob([JSON.stringify(progress, null, 2)], {
@@ -52,7 +91,7 @@ export function Navbar({
     <header
       className="sticky top-0 z-40 border-b backdrop-blur-md"
       style={{
-        backgroundColor: 'rgba(7, 15, 28, 0.88)',
+        backgroundColor: 'rgba(7, 15, 28, 0.9)',
         borderColor: 'var(--border)',
       }}
     >
@@ -89,30 +128,36 @@ export function Navbar({
           </div>
         </a>
 
-        {/* Center: Clean Nav */}
+        {/* Center: Nav with IntersectionObserver Gold Active Underline */}
         <nav
           aria-label="Primary"
-          className="hidden lg:flex items-center gap-6 text-sm font-medium"
-          style={{ color: 'var(--text-muted)' }}
+          className="hidden lg:flex items-center gap-6 text-sm font-medium h-full"
         >
-          <a href="#story-buildup" className="hover:text-[var(--info-text)] transition-colors py-2">
-            Story Buildup
-          </a>
-          <a href="#crews" className="hover:text-[var(--info-text)] transition-colors py-2">
-            Crews
-          </a>
-          <a href="#sagas" className="hover:text-[var(--info-text)] transition-colors py-2">
-            Sagas
-          </a>
-          <a href="#timeline" className="hover:text-[var(--info-text)] transition-colors py-2">
-            Timeline
-          </a>
-          <a href="#movies-specials" className="hover:text-[var(--info-text)] transition-colors py-2">
-            Movies &amp; Specials
-          </a>
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className="relative h-full flex items-center transition-colors hover:text-[var(--text)]"
+                style={{
+                  color: isActive ? 'var(--text)' : 'var(--text-muted)',
+                }}
+              >
+                <span>{item.label}</span>
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full"
+                    style={{ backgroundColor: 'var(--gold)' }}
+                  />
+                )}
+              </a>
+            );
+          })}
         </nav>
 
-        {/* Right: Two Quiet Pills */}
+        {/* Right: Quiet 36px Desktop / 44px Mobile Pills */}
         <div className="flex items-center gap-2 shrink-0">
           {importStatus && (
             <span
@@ -135,23 +180,22 @@ export function Navbar({
                 ? 'Spoiler Shield Active: Unwatched episodes ahead of your progress are masked'
                 : 'Spoiler Shield Off: All episode details visible'
             }
-            className="min-h-[44px] px-3.5 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
-            style={
-              spoilerProtection
-                ? {
-                    backgroundColor: 'var(--success-soft)',
-                    borderColor: 'var(--success)',
-                    color: 'var(--success-text)',
-                  }
-                : {
-                    backgroundColor: 'var(--surface-2)',
-                    borderColor: 'var(--border)',
-                    color: 'var(--text-muted)',
-                  }
-            }
+            className="min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-full border text-xs font-medium flex items-center gap-2 transition-colors cursor-pointer hover:bg-[var(--surface-3)]"
+            style={{
+              backgroundColor: 'var(--surface-2)',
+              borderColor: 'var(--border-subtle)',
+              color: spoilerProtection ? 'var(--text)' : 'var(--text-muted)',
+            }}
           >
             {spoilerProtection ? (
-              <Shield className="w-3.5 h-3.5 shrink-0" />
+              <>
+                <span
+                  aria-hidden="true"
+                  className="w-2 h-2 rounded-full shrink-0"
+                  style={{ backgroundColor: 'var(--success)' }}
+                />
+                <Shield className="w-3.5 h-3.5 shrink-0 sm:hidden" />
+              </>
             ) : (
               <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
             )}
@@ -165,10 +209,10 @@ export function Navbar({
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
-              className="min-h-[44px] px-3.5 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-full border text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer hover:bg-[var(--surface-3)]"
               style={{
                 backgroundColor: 'var(--surface-2)',
-                borderColor: 'var(--border)',
+                borderColor: 'var(--border-subtle)',
                 color: 'var(--text)',
               }}
             >
@@ -196,7 +240,7 @@ export function Navbar({
                   <Upload className="w-3.5 h-3.5" style={{ color: 'var(--info)' }} />
                   Import Progress (JSON)
                 </button>
-                <div className="my-1 border-t" style={{ borderColor: 'var(--border)' }} />
+                <div className="my-1 border-t" style={{ borderColor: 'var(--border-subtle)' }} />
                 <button
                   type="button"
                   onClick={() => {

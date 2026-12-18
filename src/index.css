@@ -275,6 +275,19 @@
   animation: count-tick 0.28s ease-out;
 }
 
+@keyframes wave-drift {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-28px);
+  }
+}
+
+.animate-wave-drift {
+  animation: wave-drift 20s ease-in-out infinite;
+}
+
 @keyframes anime-dash-left {
   0% {
     opacity: 0;

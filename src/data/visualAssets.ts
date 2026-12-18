@@ -336,12 +336,18 @@ export function getBountyRank(watchedCount: number): {
   title: string;
   bounty: string;
   nextMilestone: string;
+  tierStart: number;
+  tierTarget: number;
+  tierLabel: string;
 } {
   if (watchedCount >= 1000) {
     return {
       title: 'Emperor of the Sea',
       bounty: '3,000,000,000',
       nextMilestone: 'Laugh Tale Awaits!',
+      tierStart: 1000,
+      tierTarget: 1122,
+      tierLabel: `${watchedCount}/1122 eps`,
     };
   }
   if (watchedCount >= 750) {
@@ -349,6 +355,9 @@ export function getBountyRank(watchedCount: number): {
       title: 'Fifth Emperor Candidate',
       bounty: '1,500,000,000',
       nextMilestone: '1,000 eps for Yonko',
+      tierStart: 750,
+      tierTarget: 1000,
+      tierLabel: `${watchedCount}/1000 eps`,
     };
   }
   if (watchedCount >= 500) {
@@ -356,6 +365,9 @@ export function getBountyRank(watchedCount: number): {
       title: 'New World Supernova',
       bounty: '500,000,000',
       nextMilestone: '750 eps for Emperor',
+      tierStart: 500,
+      tierTarget: 750,
+      tierLabel: `${watchedCount}/750 eps`,
     };
   }
   if (watchedCount >= 250) {
@@ -363,6 +375,9 @@ export function getBountyRank(watchedCount: number): {
       title: 'Worst Generation',
       bounty: '300,000,000',
       nextMilestone: '500 eps for New World',
+      tierStart: 250,
+      tierTarget: 500,
+      tierLabel: `${watchedCount}/500 eps`,
     };
   }
   if (watchedCount >= 100) {
@@ -370,6 +385,9 @@ export function getBountyRank(watchedCount: number): {
       title: 'Grand Line Rising Star',
       bounty: '100,000,000',
       nextMilestone: '250 eps for Worst Gen',
+      tierStart: 100,
+      tierTarget: 250,
+      tierLabel: `${watchedCount}/250 eps`,
     };
   }
   if (watchedCount >= 30) {
@@ -377,11 +395,17 @@ export function getBountyRank(watchedCount: number): {
       title: 'East Blue Bounty',
       bounty: '30,000,000',
       nextMilestone: '100 eps for Supernova',
+      tierStart: 30,
+      tierTarget: 100,
+      tierLabel: `${watchedCount}/100 eps`,
     };
   }
   return {
     title: 'Foosha Village Rookie',
     bounty: '0',
-    nextMilestone: 'Watch 30 eps for your 1st Bounty!',
+    nextMilestone: '1st Bounty at 30 eps',
+    tierStart: 0,
+    tierTarget: 30,
+    tierLabel: `${watchedCount}/30 eps`,
   };
 }
