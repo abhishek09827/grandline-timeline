@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs><linearGradient id="luffyHat" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffe07d"/><stop offset="100%" stop-color="#d49822"/></linearGradient></defs>
+  <circle cx="120" cy="120" r="108" fill="#07111e" stroke="#e5b84b" stroke-width="3"/>
+  <ellipse cx="120" cy="144" rx="84" ry="20" fill="url(#luffyHat)" stroke="#6b4409" stroke-width="3"/>
+  <path d="M 68 140 C 68 74, 172 74, 172 140 Z" fill="url(#luffyHat)" stroke="#6b4409" stroke-width="3"/>
+  <path d="M 68 126 Q 120 142 172 126 L 172 140 Q 120 156 68 140 Z" fill="#c0392b"/>
+  <text x="120" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#f4e8c1" letter-spacing="2">LUFFY • EP 001</text>
+</svg>

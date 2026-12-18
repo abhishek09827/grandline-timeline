@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <circle cx="120" cy="120" r="108" fill="#07111e" stroke="#e2e8f0" stroke-width="3"/>
+  <circle cx="120" cy="112" r="36" fill="#f8fafc" stroke="#475569" stroke-width="3"/>
+  <circle cx="106" cy="108" r="9" fill="#07111e"/><circle cx="134" cy="108" r="9" fill="#07111e"/>
+  <polygon points="120,114 115,123 125,123" fill="#07111e"/>
+  <path d="M 102 134 L 138 134" stroke="#07111e" stroke-width="3" stroke-dasharray="4 3"/>
+  <text x="120" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#f1f5f9" letter-spacing="2">BROOK • SOUL KING</text>
+</svg>

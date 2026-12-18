@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <circle cx="120" cy="120" r="108" fill="#07111e" stroke="#4caf7d" stroke-width="3"/>
+  <g stroke="#dce8e2" stroke-width="5" stroke-linecap="round"><line x1="56" y1="68" x2="184" y2="152"/><line x1="184" y1="68" x2="56" y2="152"/><line x1="120" y1="42" x2="120" y2="168"/></g>
+  <g stroke="#4caf7d" stroke-width="5" stroke-linecap="round"><line x1="88" y1="132" x2="152" y2="92"/><line x1="152" y1="132" x2="88" y2="92"/><line x1="104" y1="146" x2="136" y2="146"/></g>
+  <text x="120" y="198" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#a8e6c5" letter-spacing="2">ZORO • SANTORYU</text>
+</svg>

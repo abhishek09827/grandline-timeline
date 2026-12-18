@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <circle cx="120" cy="120" r="108" fill="#07111e" stroke="#f48fb1" stroke-width="3"/>
+  <path d="M 120 156 L 120 82 M 120 116 L 86 84 M 86 84 L 74 64 M 86 84 L 102 64 M 120 104 L 154 74 M 154 74 L 168 56 M 154 74 L 144 54" fill="none" stroke="#8d5524" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="120" cy="128" r="12" fill="#f48fb1"/>
+  <text x="120" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#fbcfe8" letter-spacing="2">CHOPPER • DOCTOR</text>
+</svg>

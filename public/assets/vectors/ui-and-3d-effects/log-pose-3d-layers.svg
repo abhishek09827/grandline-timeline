@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <g id="layer-base"><ellipse cx="128" cy="206" rx="76" ry="18" fill="#030a12" opacity="0.6"/><rect x="64" y="168" width="128" height="30" rx="8" fill="#e5b84b"/></g>
+  <g id="layer-sphere"><circle cx="128" cy="116" r="78" fill="#1d6fa5" fill-opacity="0.35" stroke="#e5b84b" stroke-width="3"/></g>
+  <g id="layer-needle"><polygon points="128,54 136,116 128,128 120,116" fill="#ff5a4f"/><polygon points="128,178 136,116 128,128 120,116" fill="#e5eef5"/><circle cx="128" cy="116" r="7" fill="#e5b84b"/></g>
+</svg>

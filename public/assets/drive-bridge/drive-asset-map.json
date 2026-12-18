@@ -1,0 +1,35 @@
+{
+  "source_folder": "One Piece Vivre Card Renders",
+  "subfolders": {
+    "characters": "Characters",
+    "jolly_rogers": "Symbols & Jolly Rogers",
+    "everyday_renders": "EVERYDAY RENDERS (mostly unedited)",
+    "misc": "misc"
+  },
+  "recommended_mappings": [
+    {
+      "local_overlay": "images/overlays/luffy-overlay.png",
+      "local_vector": "vectors/characters/luffy-straw-hat-mark.svg",
+      "drive_render_name": "Monkey D. Luffy (pre-timeskip).png",
+      "drive_jolly_roger": "Straw Hat Pirates.png"
+    },
+    {
+      "local_overlay": "images/overlays/brook-overlay.png",
+      "local_vector": "vectors/characters/brook-soul-clef.svg",
+      "drive_render_name": "Brook (pre-timeskip).png",
+      "drive_jolly_roger": "Rumbar Pirates.png"
+    },
+    {
+      "local_overlay": "images/overlays/usopp-overlay.png",
+      "local_vector": "vectors/characters/usopp-slingshot-star.svg",
+      "drive_render_name": "Usopp (pre-timeskip).png",
+      "drive_jolly_roger": "Straw Hat Pirates.png"
+    },
+    {
+      "local_overlay": "images/overlays/jinbe-overlay.png",
+      "local_vector": "vectors/characters/jinbe-sun-pirate-crest.svg",
+      "drive_render_name": "Sengoku (pre-timeskip).png",
+      "drive_jolly_roger": "Sun Pirates (Fish-Man Pirates).png"
+    }
+  ]
+}

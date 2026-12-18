@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs><radialGradient id="g_06-summit-war" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#c0392b" stop-opacity="0.9"/><stop offset="100%" stop-color="#07111e"/></radialGradient></defs>
+  <polygon points="110,10 196,60 196,160 110,210 24,160 24,60" fill="url(#g_06-summit-war)" stroke="#f39c12" stroke-width="5"/>
+  <polygon points="110,22 184,66 184,154 110,198 36,154 36,66" fill="none" stroke="#f39c12" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.7"/>
+  <circle cx="110" cy="88" r="24" fill="none" stroke="#f39c12" stroke-width="3"/><circle cx="110" cy="88" r="8" fill="#f39c12"/>
+  <text x="110" y="142" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#f4e8c1">Summit War</text>
+  <text x="110" y="164" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#f39c12" letter-spacing="1.5">EP 385–516</text>
+</svg>

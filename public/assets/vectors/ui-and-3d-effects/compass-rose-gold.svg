@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs><linearGradient id="goldMetal" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff0b8"/><stop offset="50%" stop-color="#e5b84b"/><stop offset="100%" stop-color="#9e741c"/></linearGradient></defs>
+  <circle cx="128" cy="128" r="108" fill="none" stroke="url(#goldMetal)" stroke-width="2" stroke-dasharray="6 4"/>
+  <polygon points="128,16 144,112 128,128" fill="url(#goldMetal)"/><polygon points="128,16 112,112 128,128" fill="#9e741c"/>
+  <polygon points="128,240 144,144 128,128" fill="#9e741c"/><polygon points="128,240 112,144 128,128" fill="url(#goldMetal)"/>
+  <polygon points="240,128 144,112 128,128" fill="#9e741c"/><polygon points="240,128 144,144 128,128" fill="url(#goldMetal)"/>
+  <polygon points="16,128 112,112 128,128" fill="url(#goldMetal)"/><polygon points="16,128 112,144 128,128" fill="#9e741c"/>
+  <circle cx="128" cy="128" r="14" fill="#07111e" stroke="url(#goldMetal)" stroke-width="3"/><circle cx="128" cy="128" r="5" fill="#e5b84b"/>
+</svg>

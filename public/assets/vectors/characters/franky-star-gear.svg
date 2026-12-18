@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <circle cx="120" cy="120" r="108" fill="#07111e" stroke="#38bdf8" stroke-width="3"/>
+  <polygon points="120,56 138,96 182,100 148,128 158,170 120,148 82,170 92,128 58,100 102,96" fill="#38bdf8" stroke="#e5b84b" stroke-width="3"/>
+  <text x="120" y="198" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#bae6fd" letter-spacing="2">FRANKY • SUPER</text>
+</svg>

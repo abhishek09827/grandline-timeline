@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <circle cx="120" cy="120" r="108" fill="#07111e" stroke="#a855f7" stroke-width="3"/>
+  <path d="M 54 114 Q 120 62 186 114 Q 120 166 54 114 Z" fill="#1e1b4b" stroke="#c084fc" stroke-width="4"/>
+  <circle cx="120" cy="114" r="22" fill="#a855f7"/><circle cx="120" cy="114" r="9" fill="#07111e"/>
+  <text x="120" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#e9d5ff" letter-spacing="2">ROBIN • OHARA</text>
+</svg>

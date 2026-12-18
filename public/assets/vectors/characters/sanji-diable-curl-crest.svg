@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <circle cx="120" cy="120" r="108" fill="#07111e" stroke="#60a5fa" stroke-width="3"/>
+  <path d="M 74 110 C 86 92, 108 92, 120 110 C 132 92, 154 92, 166 110" fill="none" stroke="#f5d273" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="148" cy="122" r="14" fill="none" stroke="#60a5fa" stroke-width="4"/><circle cx="148" cy="122" r="4" fill="#60a5fa"/>
+  <text x="120" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#bfdbfe" letter-spacing="2">SANJI • ALL BLUE</text>
+</svg>
