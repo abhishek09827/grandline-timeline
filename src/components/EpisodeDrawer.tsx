@@ -77,21 +77,11 @@ export function EpisodeDrawer({
     );
 
     return (
-      <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm">
-        <div
-          className="w-full max-w-lg h-full overflow-y-auto p-6 flex flex-col justify-between gap-6 border-l shadow-2xl"
-          style={{
-            backgroundColor: 'var(--surface)',
-            borderColor: 'var(--border)',
-            color: 'var(--text)',
-          }}
-        >
+      <div className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm">
+        <div className="w-full max-w-lg bg-ocean-navy border-l border-ocean-border h-full overflow-y-auto p-6 flex flex-col justify-between gap-6 shadow-2xl">
           <div className="space-y-5">
             <div className="flex items-start justify-between gap-4">
-              <div
-                className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider tabular-nums"
-                style={{ color: 'var(--info)' }}
-              >
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-bright">
                 <Film className="w-4 h-4" />
                 <span>
                   {movie.kind === 'movie' ? `Theatrical Film #${movie.number}` : 'TV Special'} ·{' '}
@@ -102,112 +92,70 @@ export function EpisodeDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close details"
-                className="min-w-[44px] min-h-[44px] rounded-lg border flex items-center justify-center cursor-pointer hover:bg-[var(--surface-2)]"
-                style={{
-                  backgroundColor: 'var(--surface-2)',
-                  borderColor: 'var(--border)',
-                  color: 'var(--text)',
-                }}
+                className="p-1.5 rounded-lg bg-ocean-panel border border-ocean-border text-slate-300 hover:text-parchment cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="map-card-nested p-3.5 flex items-center gap-4">
+            <div className="rounded-xl bg-ocean-panel/80 border border-ocean-border p-3 flex items-center gap-4">
               <img
                 src={movieChar.img}
                 alt={movieChar.name}
-                className="w-16 h-20 object-contain shrink-0 drop-shadow-sm"
+                className="w-16 h-20 object-contain shrink-0 drop-shadow-md"
               />
               <div className="space-y-1 min-w-0">
-                <h3
-                  className="font-heading text-xl font-bold leading-snug"
-                  style={{ color: 'var(--text)' }}
-                >
+                <h3 className="font-display text-xl font-bold text-parchment leading-snug">
                   {movie.title}
                 </h3>
-                <div className="text-xs font-medium" style={{ color: 'var(--info)' }}>
+                <div className="text-xs text-ocean-sky">
                   Featured: {movieChar.name}
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span
-                className="px-2.5 py-1 rounded-full border font-semibold tabular-nums"
-                style={{
-                  backgroundColor: 'var(--info-soft)',
-                  borderColor: 'var(--info)',
-                  color: 'var(--info)',
-                }}
-              >
-                Watch after EP {movie.watchAfterEpisode}
-              </span>
-              <span
-                className="px-2.5 py-1 rounded-full border flex items-center gap-1 tabular-nums"
-                style={{
-                  backgroundColor: 'var(--surface-2)',
-                  borderColor: 'var(--border)',
-                  color: 'var(--text-muted)',
-                }}
-              >
-                <Clock className="w-3 h-3" />
-                {movie.runtimeMinutes} min
-              </span>
-              <span
-                className="px-2.5 py-1 rounded-full border"
-                style={{
-                  backgroundColor: 'var(--surface-2)',
-                  borderColor: 'var(--border)',
-                  color: 'var(--text-muted)',
-                }}
-              >
-                {movie.isCanon ? 'Canon Recap' : 'Non-Canon / Optional'}
-              </span>
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="px-2.5 py-0.5 rounded bg-ocean-panel border border-ocean-border text-ocean-sky">
+                  Watch after EP {movie.watchAfterEpisode}
+                </span>
+                <span className="px-2.5 py-0.5 rounded bg-ocean-panel border border-ocean-border text-slate-300 flex items-center gap-1">
+                  <Clock className="w-3 h-3" />
+                  {movie.runtimeMinutes} min
+                </span>
+                <span className="px-2.5 py-0.5 rounded bg-filler/20 border border-filler/40 text-slate-300">
+                  {movie.isCanon ? 'Canon Recap' : 'Non-Canon / Optional'}
+                </span>
+              </div>
             </div>
 
-            <div className="map-card-nested p-3.5 text-xs space-y-1">
-              <div className="font-semibold" style={{ color: 'var(--info)' }}>
-                Viewing Placement
-              </div>
-              <p style={{ color: 'var(--text)' }}>{movie.placementNote}</p>
+            <div className="rounded-lg bg-ocean-panel border border-gold/30 p-3.5 text-xs text-parchment space-y-1">
+              <div className="font-semibold text-gold-bright">Viewing Placement</div>
+              <p className="text-slate-300">{movie.placementNote}</p>
               {saga && arc && (
-                <div className="pt-1" style={{ color: 'var(--text-muted)' }}>
+                <div className="text-slate-400 pt-1">
                   Era: {saga.name} → {arc.name}
                 </div>
               )}
             </div>
 
             <div className="space-y-2">
-              <h4
-                className="text-xs font-bold uppercase tracking-wider"
-                style={{ color: 'var(--text-muted)' }}
-              >
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Synopsis
               </h4>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text)' }}>
-                {movie.synopsis}
-              </p>
+              <p className="text-sm text-slate-200 leading-relaxed">{movie.synopsis}</p>
             </div>
 
             <div className="space-y-2">
-              <h4
-                className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                <Users className="w-3.5 h-3.5" style={{ color: 'var(--info)' }} />
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                <Users className="w-3.5 h-3.5 text-gold" />
                 Featured Characters
               </h4>
               <div className="flex flex-wrap gap-1.5">
                 {movie.keyCharacters.map((char) => (
                   <span
                     key={char}
-                    className="px-2.5 py-1 rounded-md border text-xs"
-                    style={{
-                      backgroundColor: 'var(--surface-2)',
-                      borderColor: 'var(--border)',
-                      color: 'var(--text)',
-                    }}
+                    className="px-2.5 py-1 rounded-md bg-ocean-panel border border-ocean-border text-xs text-slate-200"
                   >
                     {char}
                   </span>
@@ -216,22 +164,15 @@ export function EpisodeDrawer({
             </div>
           </div>
 
-          <div className="pt-4 border-t" style={{ borderColor: 'var(--border)' }}>
+          <div className="pt-4 border-t border-ocean-border">
             <button
               type="button"
               onClick={() => onToggleMovie(movie.id)}
-              className="w-full min-h-[44px] py-3 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-opacity hover:opacity-90 cursor-pointer"
-              style={
+              className={`w-full py-3 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                 isWatched
-                  ? {
-                      backgroundColor: 'var(--success)',
-                      color: 'var(--primary-fg)',
-                    }
-                  : {
-                      backgroundColor: 'var(--primary)',
-                      color: 'var(--primary-fg)',
-                    }
-              }
+                  ? 'bg-canon text-white hover:bg-canon/90'
+                  : 'bg-gold text-ocean-deep hover:bg-gold-bright'
+              }`}
             >
               <Check className="w-4 h-4" />
               {isWatched ? 'Watched (Click to Unmark)' : 'Mark Film as Watched'}
@@ -242,6 +183,7 @@ export function EpisodeDrawer({
     );
   }
 
+  // Episode Drawer
   if (!episode) return null;
   const saga = SAGAS.find((s) => s.id === episode.sagaId);
   const arc = ARCS.find((a) => a.id === episode.arcId);
@@ -265,35 +207,20 @@ export function EpisodeDrawer({
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm">
-      <div
-        className="w-full max-w-lg h-full overflow-y-auto p-6 flex flex-col justify-between gap-6 border-l shadow-2xl"
-        style={{
-          backgroundColor: 'var(--surface)',
-          borderColor: 'var(--border)',
-          color: 'var(--text)',
-        }}
-      >
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm">
+      <div className="w-full max-w-lg bg-ocean-navy border-l border-ocean-border h-full overflow-y-auto p-6 flex flex-col justify-between gap-6 shadow-2xl">
         <div className="space-y-5">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1">
-              <div className="text-xs font-semibold" style={{ color: 'var(--info)' }}>
+              <div className="text-xs text-ocean-sky font-medium">
                 {saga?.name} → {arc?.name}
               </div>
               <div className="flex items-center gap-2">
-                <span
-                  className="text-lg font-bold tabular-nums"
-                  style={{ color: 'var(--text)' }}
-                >
+                <span className="font-display text-lg font-bold text-gold-bright">
                   Episode {episode.number}
                 </span>
                 <span
-                  className="px-2 py-0.5 rounded-full text-[11px] font-semibold border"
-                  style={{
-                    backgroundColor: badge.bgColor,
-                    color: badge.textColor,
-                    borderColor: badge.borderColor,
-                  }}
+                  className={`px-2 py-0.5 rounded text-[11px] font-medium border ${badge.bgClass} ${badge.textClass} ${badge.borderClass}`}
                 >
                   {badge.label}
                 </span>
@@ -304,50 +231,33 @@ export function EpisodeDrawer({
               type="button"
               onClick={onClose}
               aria-label="Close episode details"
-              className="min-w-[44px] min-h-[44px] rounded-lg border flex items-center justify-center cursor-pointer hover:bg-[var(--surface-2)]"
-              style={{
-                backgroundColor: 'var(--surface-2)',
-                borderColor: 'var(--border)',
-                color: 'var(--text)',
-              }}
+              className="p-1.5 rounded-lg bg-ocean-panel border border-ocean-border text-slate-300 hover:text-parchment cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {episode.isMilestone && episode.milestoneLabel && !isProtected && (
-            <div
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-semibold"
-              style={{
-                backgroundColor: 'var(--surface-2)',
-                borderColor: 'var(--primary)',
-                color: 'var(--primary)',
-              }}
-            >
-              <Star className="w-3.5 h-3.5 fill-current" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 border border-gold/50 text-xs font-semibold text-gold-bright">
+              <Star className="w-3.5 h-3.5 fill-gold-bright" />
               Milestone: {episode.milestoneLabel}
             </div>
           )}
 
           {isProtected ? (
-            <div className="map-card-nested p-5 text-center space-y-3">
-              <EyeOff className="w-8 h-8 mx-auto" style={{ color: 'var(--text-muted)' }} />
-              <div className="text-base font-bold" style={{ color: 'var(--text)' }}>
+            <div className="rounded-xl bg-ocean-panel border border-ocean-border p-5 text-center space-y-3">
+              <EyeOff className="w-8 h-8 text-slate-400 mx-auto" />
+              <div className="font-display text-base font-bold text-parchment">
                 Spoiler Shield Active
               </div>
-              <p className="text-xs tabular-nums" style={{ color: 'var(--text-muted)' }}>
+              <p className="text-xs text-slate-400">
                 Episode {episode.number} is ahead of your current progress (EP{' '}
                 {highestWatchedEpisode}). Its title and synopsis are hidden to prevent spoilers.
               </p>
               <button
                 type="button"
                 onClick={() => setManualReveal(true)}
-                className="min-h-[44px] px-4 py-2 rounded-lg border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:bg-[var(--surface)]"
-                style={{
-                  backgroundColor: 'var(--surface)',
-                  borderColor: 'var(--info)',
-                  color: 'var(--info)',
-                }}
+                className="px-4 py-2 rounded-lg bg-ocean-deep border border-gold/50 text-xs font-semibold text-gold-bright hover:bg-ocean-border inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Eye className="w-3.5 h-3.5" />
                 Reveal Episode Details
@@ -355,59 +265,42 @@ export function EpisodeDrawer({
             </div>
           ) : (
             <>
-              <div className="map-card-nested p-3.5 flex items-center gap-4">
+              <div className="rounded-xl bg-ocean-panel/80 border border-ocean-border p-3 flex items-center gap-4">
                 <img
                   src={epChar.img}
                   alt={epChar.name}
-                  className="w-16 h-20 object-contain shrink-0 drop-shadow-sm"
+                  className="w-16 h-20 object-contain shrink-0 drop-shadow-md"
                 />
                 <div className="space-y-1 min-w-0">
-                  <h3
-                    className="font-heading text-xl font-bold leading-snug"
-                    style={{ color: 'var(--text)' }}
-                  >
+                  <h3 className="font-display text-xl font-bold text-parchment leading-snug">
                     {episode.title}
                   </h3>
-                  <div
-                    className="flex items-center gap-1.5 text-xs"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
-                    <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--info)' }} />
+                  <div className="flex items-center gap-1.5 text-xs text-slate-400">
+                    <MapPin className="w-3.5 h-3.5 text-ocean-sky shrink-0" />
                     <span className="truncate">{episode.location}</span>
                   </div>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <h4
-                  className="text-xs font-bold uppercase tracking-wider"
-                  style={{ color: 'var(--text-muted)' }}
-                >
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                   Synopsis
                 </h4>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--text)' }}>
+                <p className="text-sm text-slate-200 leading-relaxed">
                   {episode.synopsis}
                 </p>
               </div>
 
               <div className="space-y-2">
-                <h4
-                  className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  <Users className="w-3.5 h-3.5" style={{ color: 'var(--info)' }} />
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                  <Users className="w-3.5 h-3.5 text-gold" />
                   Key Characters
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
                   {episode.characters.map((char) => (
                     <span
                       key={char}
-                      className="px-2.5 py-1 rounded-md border text-xs"
-                      style={{
-                        backgroundColor: 'var(--surface-2)',
-                        borderColor: 'var(--border)',
-                        color: 'var(--text)',
-                      }}
+                      className="px-2.5 py-1 rounded-md bg-ocean-panel border border-ocean-border text-xs text-slate-200"
                     >
                       {char}
                     </span>
@@ -418,22 +311,15 @@ export function EpisodeDrawer({
           )}
         </div>
 
-        <div className="space-y-3 pt-4 border-t" style={{ borderColor: 'var(--border)' }}>
+        <div className="space-y-3 pt-4 border-t border-ocean-border">
           <button
             type="button"
             onClick={() => onToggleEpisode(episode.number)}
-            className="w-full min-h-[44px] py-3 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-opacity hover:opacity-90 cursor-pointer"
-            style={
+            className={`w-full py-3 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer ${
               isWatched
-                ? {
-                    backgroundColor: 'var(--success)',
-                    color: 'var(--primary-fg)',
-                  }
-                : {
-                    backgroundColor: 'var(--primary)',
-                    color: 'var(--primary-fg)',
-                  }
-            }
+                ? 'bg-canon text-white hover:bg-canon/90'
+                : 'bg-gold text-ocean-deep hover:bg-gold-bright'
+            }`}
           >
             <Check className="w-4 h-4" />
             {isWatched ? 'Watched (Click to Unmark)' : `Mark Episode ${episode.number} Watched`}
@@ -443,14 +329,9 @@ export function EpisodeDrawer({
             <button
               type="button"
               onClick={() => onMarkUpToEpisode(episode.number)}
-              className="w-full min-h-[44px] py-2.5 rounded-lg border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer hover:bg-[var(--surface-2)] tabular-nums"
-              style={{
-                backgroundColor: 'var(--surface-2)',
-                borderColor: 'var(--border)',
-                color: 'var(--text)',
-              }}
+              className="w-full py-2.5 rounded-lg bg-ocean-panel hover:bg-ocean-border border border-ocean-border text-xs font-medium text-slate-200 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
-              <CheckCheck className="w-4 h-4" style={{ color: 'var(--success)' }} />
+              <CheckCheck className="w-4 h-4 text-ocean-sky" />
               Catch Up: Mark All Watched Up to EP {episode.number}
             </button>
           )}
@@ -460,12 +341,7 @@ export function EpisodeDrawer({
               type="button"
               disabled={!prevEp}
               onClick={() => prevEp && onSelectEpisode(prevEp)}
-              className="flex-1 min-h-[44px] py-2 rounded-lg border text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1 cursor-pointer tabular-nums"
-              style={{
-                backgroundColor: 'var(--surface-2)',
-                borderColor: 'var(--border)',
-                color: 'var(--text)',
-              }}
+              className="flex-1 py-2 rounded-lg bg-ocean-deep border border-ocean-border text-xs font-medium text-slate-300 hover:border-ocean-sky disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1 cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
               {prevEp ? `EP ${prevEp.number}` : 'Start'}
@@ -474,12 +350,7 @@ export function EpisodeDrawer({
               type="button"
               disabled={!nextEp}
               onClick={() => nextEp && onSelectEpisode(nextEp)}
-              className="flex-1 min-h-[44px] py-2 rounded-lg border text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1 cursor-pointer tabular-nums"
-              style={{
-                backgroundColor: 'var(--surface-2)',
-                borderColor: 'var(--border)',
-                color: 'var(--text)',
-              }}
+              className="flex-1 py-2 rounded-lg bg-ocean-deep border border-ocean-border text-xs font-medium text-slate-300 hover:border-ocean-sky disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1 cursor-pointer"
             >
               {nextEp ? `EP ${nextEp.number}` : 'Latest'}
               <ChevronRight className="w-4 h-4" />

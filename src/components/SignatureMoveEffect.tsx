@@ -13,10 +13,10 @@ export function SignatureMoveEffect({
   if (characterId === 'zoro' || characterId === 'mihawk' || characterId === 'law') {
     const color =
       characterId === 'law'
-        ? 'var(--info)'
+        ? '#38bdf8'
         : characterId === 'mihawk'
-          ? 'var(--primary)'
-          : 'var(--success)';
+          ? '#a855f7'
+          : '#34d399';
     return (
       <svg
         key={`vfx-${characterId}-${triggerKey}`}
@@ -73,10 +73,10 @@ export function SignatureMoveEffect({
   if (characterId === 'franky' || characterId === 'kaido' || characterId === 'enel' || characterId === 'kizaru') {
     const beamColor =
       characterId === 'kaido'
-        ? 'var(--primary)'
+        ? '#c084fc'
         : characterId === 'kizaru' || characterId === 'enel'
-          ? 'var(--gold)'
-          : 'var(--info)';
+          ? '#fde047'
+          : '#38bdf8';
     return (
       <div
         key={`vfx-${characterId}-${triggerKey}`}
@@ -121,10 +121,10 @@ export function SignatureMoveEffect({
   // 5. Petals / Soul / Ocean Burst for Everyone Else
   const accent =
     characterId === 'brook' || characterId === 'moria' || characterId === 'blackbeard'
-      ? 'var(--primary)'
+      ? '#a855f7'
       : characterId === 'chopper' || characterId === 'robin'
-        ? 'var(--primary)'
-        : 'var(--info)';
+        ? '#f472b6'
+        : '#38bdf8';
 
   return (
     <svg

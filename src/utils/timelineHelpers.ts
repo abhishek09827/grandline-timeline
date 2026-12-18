@@ -2,38 +2,38 @@ import type { ContentType, Episode } from '../types/timeline';
 
 export function getTypeBadgeStyle(type: ContentType): {
   label: string;
-  bgColor: string;
-  textColor: string;
-  borderColor: string;
+  bgClass: string;
+  textClass: string;
+  borderClass: string;
 } {
   switch (type) {
     case 'canon':
       return {
         label: 'Canon',
-        bgColor: 'var(--info-soft)',
-        textColor: 'var(--info)',
-        borderColor: 'var(--info)',
+        bgClass: 'bg-canon/20',
+        textClass: 'text-emerald-300',
+        borderClass: 'border-canon/50',
       };
     case 'filler':
       return {
         label: 'Filler',
-        bgColor: 'var(--surface-2)',
-        textColor: 'var(--text-muted)',
-        borderColor: 'var(--border)',
+        bgClass: 'bg-filler/20',
+        textClass: 'text-slate-300',
+        borderClass: 'border-filler/50',
       };
     case 'mixed':
       return {
         label: 'Mixed Canon/Filler',
-        bgColor: 'var(--gold-soft)',
-        textColor: 'var(--text)',
-        borderColor: 'var(--gold)',
+        bgClass: 'bg-mixed/20',
+        textClass: 'text-amber-300',
+        borderClass: 'border-mixed/50',
       };
     case 'recap':
       return {
         label: 'Recap',
-        bgColor: 'var(--surface-2)',
-        textColor: 'var(--text-muted)',
-        borderColor: 'var(--border)',
+        bgClass: 'bg-slate-700/40',
+        textClass: 'text-slate-300',
+        borderClass: 'border-slate-500/40',
       };
   }
 }
@@ -46,5 +46,7 @@ export function isEpisodeSpoilerProtected(
 ): boolean {
   if (!spoilerProtection) return false;
   if (watchedSet.has(ep.number)) return false;
+  // Allow viewing the immediate next unwatched episode without hiding it,
+  // or episodes <= highestWatchedEpisode + 1
   return ep.number > highestWatchedEpisode + 1;
 }

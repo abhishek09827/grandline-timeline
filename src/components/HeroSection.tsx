@@ -1,5 +1,4 @@
-import { ArrowRight, CheckCircle2, Compass, MapPin, Play } from 'lucide-react';
-import { SAGAS } from '../data/sagas';
+import { ArrowRight, Award, CheckCircle2, Compass, MapPin, Play, Sparkles } from 'lucide-react';
 import { getBountyRank } from '../data/visualAssets';
 import type { Arc, Episode, Saga, WatchOrderMode } from '../types/timeline';
 import { getTypeBadgeStyle } from '../utils/timelineHelpers';
@@ -34,114 +33,47 @@ export function HeroSection({
   const rank = getBountyRank(stats.watchedTotal);
 
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden border-b"
-      style={{ borderColor: 'var(--border)' }}
-    >
-      {/* Decorative Treasure Map SVG Backdrop (Dotted Route, X Mark, Compass Rose, Pirate Ship) */}
-      <svg
+    <section id="top" className="relative overflow-hidden border-b border-ocean-border/70 nautical-grid">
+      {/* Subtle ocean caustics & wave backdrop */}
+      <img
+        src="assets/images/3d-textures/ocean-caustics-map.png"
+        alt=""
         aria-hidden="true"
-        viewBox="0 0 1200 520"
-        fill="none"
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none opacity-[0.14] dark:opacity-[0.12]"
-      >
-        {/* Subtle latitude / longitude chart lines */}
-        <line x1="0" y1="140" x2="1200" y2="140" stroke="var(--border)" strokeWidth="1" strokeDasharray="6 6" />
-        <line x1="0" y1="380" x2="1200" y2="380" stroke="var(--border)" strokeWidth="1" strokeDasharray="6 6" />
-        <line x1="260" y1="0" x2="260" y2="520" stroke="var(--border)" strokeWidth="1" strokeDasharray="6 6" />
-        <line x1="620" y1="0" x2="620" y2="520" stroke="var(--border)" strokeWidth="1" strokeDasharray="6 6" />
-
-        {/* Dotted Treasure Route curving across the left/center */}
-        <path
-          d="M 40 430 Q 170 360 220 260 T 390 175 T 550 95"
-          stroke="var(--text-muted)"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeDasharray="6 10"
-        />
-        <path
-          d="M 110 470 Q 250 435 330 355 T 515 290"
-          stroke="var(--info)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeDasharray="4 9"
-        />
-
-        {/* Treasure X Mark */}
-        <g transform="translate(545, 78)">
-          <line x1="-14" y1="-14" x2="14" y2="14" stroke="var(--primary)" strokeWidth="5" strokeLinecap="round" />
-          <line x1="14" y1="-14" x2="-14" y2="14" stroke="var(--primary)" strokeWidth="5" strokeLinecap="round" />
-        </g>
-
-        {/* Faint Compass Rose on left */}
-        <g transform="translate(110, 120)">
-          <circle cx="0" cy="0" r="54" stroke="var(--text-muted)" strokeWidth="1.5" strokeDasharray="4 4" />
-          <circle cx="0" cy="0" r="36" stroke="var(--text-muted)" strokeWidth="1" />
-          <polygon points="0,-52 7,-10 0,0 -7,-10" fill="var(--text-muted)" />
-          <polygon points="0,52 7,10 0,0 -7,10" fill="var(--text-muted)" />
-          <polygon points="-52,0 -10,-7 0,0 -10,7" fill="var(--text-muted)" />
-          <polygon points="52,0 10,-7 0,0 10,7" fill="var(--text-muted)" />
-        </g>
-
-        {/* Straw Hat Pirate Ship Silhouette */}
-        <g transform="translate(415, 375)" stroke="var(--text-muted)" strokeWidth="2" fill="none">
-          <path d="M-55 15 Q0 45 55 15 L42 35 Q0 48 -42 35 Z" fill="var(--border)" fillOpacity="0.35" />
-          <line x1="0" y1="18" x2="0" y2="-45" strokeWidth="2.5" />
-          <path d="M0 -40 Q28 -20 0 2 Z" fill="var(--border)" fillOpacity="0.3" />
-          <path d="M-2 -34 Q-22 -18 -2 0 Z" fill="var(--border)" fillOpacity="0.2" />
-          {/* Flag */}
-          <path d="M0 -45 L18 -40 L0 -34 Z" fill="var(--primary)" fillOpacity="0.6" stroke="none" />
-        </g>
-      </svg>
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+        className="absolute inset-0 w-full h-full object-cover opacity-[0.07] mix-blend-screen pointer-events-none"
+      />
+      <img
+        src="assets/vectors/ui-and-3d-effects/ocean-wave-parallax-layers.svg"
+        alt=""
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 right-0 w-full opacity-20 pointer-events-none"
+      />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left: Hero Copy & CTAs */}
-          <div className="lg:col-span-7 space-y-5">
-            <div
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-medium"
-              style={{
-                backgroundColor: 'var(--surface)',
-                borderColor: 'var(--border)',
-                color: 'var(--text-muted)',
-              }}
-            >
-              <Compass className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--info)' }} />
+          <div className="lg:col-span-7 space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ocean-panel/90 border border-gold/40 text-xs font-medium text-parchment">
+              <Sparkles className="w-3.5 h-3.5 text-gold-bright" />
               <span>Anime-Only Timeline (Not Manga) · 1,122 Episodes · 11 Sagas</span>
             </div>
 
-            <div className="space-y-1.5">
-              <h1
-                className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight uppercase"
-                style={{ color: 'var(--text)' }}
-              >
+            <div className="space-y-2">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-wide text-parchment">
                 ONE PIECE
               </h1>
-              <p
-                className="font-heading text-xl sm:text-2xl font-semibold"
-                style={{ color: 'var(--info)' }}
-              >
+              <p className="font-display text-xl sm:text-2xl text-gold-bright tracking-wide">
                 The Grand Line Timeline
               </p>
             </div>
 
-            <p
-              className="text-base sm:text-lg max-w-xl leading-relaxed"
-              style={{ color: 'var(--text-muted)' }}
-            >
+            <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
               Follow the journey of Monkey D. Luffy and the Straw Hat Pirates, from the East
               Blue to the farthest reaches of the Grand Line.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-4 pt-1">
               <a
                 href="#sagas"
-                className="min-h-[44px] px-5 py-2.5 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2 shadow-sm"
-                style={{
-                  backgroundColor: 'var(--primary)',
-                  color: 'var(--primary-fg)',
-                }}
+                className="px-5 py-3 rounded-lg bg-gold hover:bg-gold-bright text-ocean-deep font-semibold text-sm transition-all flex items-center gap-2 shadow-lg gold-glow"
               >
                 Explore the Journey
                 <ArrowRight className="w-4 h-4" />
@@ -150,222 +82,132 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onContinueWatching}
-                className="min-h-[44px] px-5 py-2.5 rounded-lg border font-semibold text-sm transition-colors flex items-center gap-2 cursor-pointer hover:bg-[var(--info-soft)]"
-                style={{
-                  backgroundColor: 'var(--surface)',
-                  borderColor: 'var(--info)',
-                  color: 'var(--info)',
-                }}
+                className="px-5 py-3 rounded-lg bg-ocean-panel hover:bg-ocean-border border border-ocean-sky/40 text-parchment font-semibold text-sm transition-all flex items-center gap-2 cursor-pointer"
               >
-                <Play className="w-4 h-4" />
+                <Play className="w-4 h-4 text-ocean-sky" />
                 Continue Watching
               </button>
+
+              <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-ocean-panel/75 border border-ocean-border">
+                <img
+                  src="assets/drive/jolly-rogers/straw-hat-pirates.png"
+                  alt="Straw Hat Pirates Jolly Roger"
+                  className="w-7 h-7 object-contain"
+                />
+                <img
+                  src="assets/drive/characters/luffy.png"
+                  alt="Monkey D. Luffy"
+                  className="w-7 h-7 object-contain"
+                />
+                <span className="text-xs text-parchment font-medium">Set Sail!</span>
+              </div>
             </div>
           </div>
 
-          {/* Right: Navigator Rank / Voyage Progress Card */}
+          {/* Right: Log Pose Progress & Continue Watching Card */}
           <div className="lg:col-span-5">
-            <div className="map-card p-5 sm:p-6 space-y-5 relative overflow-hidden">
-              {/* Compass Decoration fully behind card content */}
-              <svg
+            <div className="rounded-xl bg-ocean-panel/90 border border-ocean-border p-5 sm:p-6 shadow-2xl space-y-5 relative overflow-hidden">
+              {/* Decorative Compass Watermark */}
+              <img
+                src="assets/vectors/ui-and-3d-effects/compass-rose-gold.svg"
+                alt=""
                 aria-hidden="true"
-                viewBox="0 0 120 120"
-                fill="none"
-                className="absolute -right-6 -top-6 w-36 h-36 opacity-[0.08] pointer-events-none z-0"
-              >
-                <circle cx="60" cy="60" r="52" stroke="var(--text)" strokeWidth="2" strokeDasharray="4 4" />
-                <circle cx="60" cy="60" r="38" stroke="var(--text)" strokeWidth="1.2" />
-                <polygon points="60,8 68,52 60,60 52,52" fill="var(--text)" />
-                <polygon points="60,112 68,68 60,60 52,68" fill="var(--text)" />
-                <polygon points="8,60 52,52 60,60 52,68" fill="var(--text)" />
-                <polygon points="112,60 68,52 60,60 68,68" fill="var(--text)" />
-              </svg>
+                className="absolute -right-8 -top-8 w-36 h-36 opacity-15 pointer-events-none animate-float-gentle"
+              />
 
-              {/* Stacked Navigator Rank & Bounty Card */}
-              <div className="relative z-10 map-card-nested p-4 space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className="text-[11px] font-semibold uppercase tracking-wider"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
-                    Navigator Rank
-                  </span>
-                  <span className="text-[11px] font-medium" style={{ color: 'var(--info)' }}>
-                    {rank.nextMilestone}
-                  </span>
+              {/* Playful Pirate Bounty Rank Badge */}
+              <div className="rounded-lg bg-ocean-deep/80 border border-gold/40 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Award className="w-4 h-4 text-gold-bright shrink-0" />
+                  <div className="min-w-0">
+                    <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                      Navigator Rank
+                    </div>
+                    <div className="font-display text-xs sm:text-sm font-bold text-parchment truncate">
+                      {rank.title}
+                    </div>
+                  </div>
                 </div>
-                <div
-                  className="text-base font-bold leading-snug"
-                  style={{ color: 'var(--text)' }}
-                >
-                  {rank.title}
-                </div>
-                <div
-                  className="text-2xl sm:text-3xl font-extrabold tabular-nums tracking-tight pt-0.5"
-                  style={{ color: 'var(--gold)' }}
-                >
-                  ฿ {rank.bounty}
+                <div className="text-right shrink-0">
+                  <div className="text-xs font-bold text-gold-bright">
+                    ฿ {rank.bounty}
+                  </div>
+                  <div className="text-[10px] text-ocean-sky">{rank.nextMilestone}</div>
                 </div>
               </div>
 
-              {/* Overall Voyage Route Progress */}
-              <div className="relative z-10 space-y-2.5">
+              {/* Overall Progress */}
+              <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Compass className="w-4 h-4" style={{ color: 'var(--info)' }} />
-                    <span
-                      className="text-xs font-bold tracking-wider uppercase"
-                      style={{ color: 'var(--text)' }}
-                    >
+                    <Compass className="w-4 h-4 text-gold-bright" />
+                    <span className="font-display text-sm font-bold tracking-wider uppercase text-parchment">
                       Voyage Progress
                     </span>
                   </div>
-                  <span
-                    className="text-sm font-bold tabular-nums"
-                    style={{ color: 'var(--text)' }}
-                  >
+                  <span className="text-sm font-bold text-gold-bright">
                     {stats.percentage}%
                   </span>
                 </div>
 
-                {/* Route Bar with Saga Boundary Ticks + Ship Marker */}
-                <div className="relative py-2">
+                <div className="h-2.5 w-full rounded-full bg-ocean-deep border border-ocean-border overflow-hidden">
                   <div
-                    className="relative h-2.5 w-full rounded-full border overflow-visible"
-                    style={{
-                      backgroundColor: 'var(--surface-2)',
-                      borderColor: 'var(--border)',
-                    }}
-                  >
-                    {/* Filled Route Portion with minimum visible nub at 0% */}
-                    <div
-                      className="h-full rounded-full transition-all duration-500 min-w-[8px]"
-                      style={{
-                        width: `${Math.max(stats.percentage, 1)}%`,
-                        backgroundColor: 'var(--primary)',
-                      }}
-                    />
-
-                    {/* Small Tick Marks at Saga Boundaries */}
-                    {SAGAS.slice(1).map((s) => {
-                      const pct = Math.round(((s.startEpisode - 1) / stats.totalEpisodes) * 100);
-                      return (
-                        <span
-                          key={s.id}
-                          aria-hidden="true"
-                          className="absolute top-0 bottom-0 w-px"
-                          style={{
-                            left: `${pct}%`,
-                            backgroundColor: 'var(--border)',
-                          }}
-                        />
-                      );
-                    })}
-
-                    {/* Ship Marker at Current Position */}
-                    <div
-                      aria-hidden="true"
-                      className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full border flex items-center justify-center shadow-sm transition-all duration-500"
-                      style={{
-                        left: `${Math.max(stats.percentage, 2)}%`,
-                        backgroundColor: 'var(--surface)',
-                        borderColor: 'var(--primary)',
-                      }}
-                    >
-                      <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="M4 15 Q12 20 20 15 L17 19 Q12 21 7 19 Z"
-                          fill="var(--text)"
-                        />
-                        <path d="M12 4 L12 15 M12 5 L18 11 L12 12" stroke="var(--primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </div>
-                  </div>
+                    className="h-full bg-gradient-to-r from-ocean-primary via-ocean-sky to-gold-bright transition-all duration-500"
+                    style={{ width: `${stats.percentage}%` }}
+                  />
                 </div>
 
-                <div
-                  className="flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums"
-                  style={{ color: 'var(--text-muted)' }}
-                >
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
                   <span>
-                    <strong style={{ color: 'var(--text)' }}>{stats.watchedRelevant}</strong> /{' '}
+                    <strong className="text-slate-200">{stats.watchedRelevant}</strong> /{' '}
                     {stats.totalRelevant}{' '}
                     {watchOrderMode === 'canon-only' || watchOrderMode === 'canon-plus-movies'
                       ? 'canon episodes'
                       : 'episodes'}
                   </span>
                   <span>
-                    <strong style={{ color: 'var(--text)' }}>{stats.watchedMoviesCount}</strong>{' '}
-                    films/specials
+                    <strong className="text-slate-200">{stats.watchedMoviesCount}</strong> films/specials
                   </span>
                 </div>
               </div>
 
-              {/* Next Unwatched Episode Card */}
-              <div
-                className="relative z-10 border-t pt-4 space-y-3"
-                style={{ borderColor: 'var(--border)' }}
-              >
-                <div className="flex items-center justify-between text-xs gap-2">
-                  <span
-                    className="uppercase tracking-wider font-semibold"
-                    style={{ color: 'var(--info)' }}
-                  >
+              <div className="border-t border-ocean-border/80 pt-4 space-y-3">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="uppercase tracking-wider text-ocean-sky font-semibold">
                     {nextUnwatchedEpisode ? 'Next Unwatched Episode' : 'Journey Complete'}
                   </span>
-                  <span
-                    className="flex items-center gap-1 truncate"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
-                    <MapPin className="w-3 h-3 shrink-0" style={{ color: 'var(--info)' }} />
+                  <span className="text-slate-400 flex items-center gap-1">
+                    <MapPin className="w-3 h-3 text-gold" />
                     {stats.currentSaga.name}
                   </span>
                 </div>
 
                 {nextUnwatchedEpisode ? (
-                  <div className="map-card-nested p-3.5 space-y-2.5">
+                  <div className="rounded-lg bg-ocean-navy/90 border border-ocean-border p-3.5 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span
-                        className="text-sm font-bold tabular-nums"
-                        style={{ color: 'var(--text)' }}
-                      >
+                      <span className="font-display text-sm font-bold text-gold-bright">
                         EP {nextUnwatchedEpisode.number}
                       </span>
                       {nextBadge && (
                         <span
-                          className="px-2 py-0.5 rounded-full text-[11px] font-semibold border"
-                          style={{
-                            backgroundColor: nextBadge.bgColor,
-                            color: nextBadge.textColor,
-                            borderColor: nextBadge.borderColor,
-                          }}
+                          className={`px-2 py-0.5 rounded text-[11px] font-medium border ${nextBadge.bgClass} ${nextBadge.textClass} ${nextBadge.borderClass}`}
                         >
                           {nextBadge.label}
                         </span>
                       )}
                     </div>
-                    <div
-                      className="text-sm font-semibold line-clamp-2"
-                      style={{ color: 'var(--text)' }}
-                    >
+                    <div className="text-sm font-medium text-parchment line-clamp-2">
                       {nextUnwatchedEpisode.title}
                     </div>
-                    <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                      Arc:{' '}
-                      <span className="font-medium" style={{ color: 'var(--text)' }}>
-                        {stats.currentArc.name}
-                      </span>
+                    <div className="text-xs text-slate-400">
+                      Arc: <span className="text-slate-200">{stats.currentArc.name}</span>
                     </div>
 
                     <div className="flex items-center gap-2 pt-1">
                       <button
                         type="button"
                         onClick={onMarkNextWatched}
-                        className="flex-1 min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-opacity hover:opacity-90 cursor-pointer"
-                        style={{
-                          backgroundColor: 'var(--success)',
-                          color: 'var(--primary-fg)',
-                        }}
+                        className="flex-1 px-3 py-2 rounded-md bg-canon/25 hover:bg-canon/40 border border-canon/60 text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Mark Watched
@@ -373,30 +215,18 @@ export function HeroSection({
                       <button
                         type="button"
                         onClick={onContinueWatching}
-                        className="min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer hover:bg-[var(--surface)]"
-                        style={{
-                          color: 'var(--text)',
-                        }}
+                        className="px-3 py-2 rounded-md bg-ocean-panel hover:bg-ocean-border border border-ocean-border text-slate-200 text-xs font-medium transition-colors cursor-pointer"
                       >
                         Open Details
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <div
-                    className="rounded-lg border p-4 text-center space-y-1"
-                    style={{
-                      backgroundColor: 'var(--success-soft)',
-                      borderColor: 'var(--success)',
-                    }}
-                  >
-                    <div
-                      className="text-sm font-bold"
-                      style={{ color: 'var(--success-text)' }}
-                    >
+                  <div className="rounded-lg bg-canon/15 border border-canon/40 p-4 text-center space-y-1">
+                    <div className="font-display text-sm font-bold text-emerald-300">
                       All Caught Up to Egghead Island!
                     </div>
-                    <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                    <p className="text-xs text-slate-300">
                       You have charted every episode in the GrandLine Timeline.
                     </p>
                   </div>

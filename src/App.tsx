@@ -1,4 +1,4 @@
-import { Anchor, Compass } from 'lucide-react';
+import { Anchor } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ArcTimeline } from './components/ArcTimeline';
 import { CrewShowcase } from './components/CrewShowcase';
@@ -7,6 +7,7 @@ import { HeroSection } from './components/HeroSection';
 import { MoviesSection } from './components/MoviesSection';
 import { Navbar } from './components/Navbar';
 import { SagaNavigator } from './components/SagaNavigator';
+import { SponsorRail } from './components/SponsorRail';
 import { StoryBuildup } from './components/StoryBuildup';
 import { TimelineControls } from './components/TimelineControls';
 import { VoyageToast, type ToastPayload } from './components/VoyageToast';
@@ -104,7 +105,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-hidden">
+    <div className="min-h-screen flex flex-col">
       <Navbar
         spoilerProtection={progress.spoilerProtection}
         onToggleSpoiler={() => setSpoilerProtection(!progress.spoilerProtection)}
@@ -126,128 +127,116 @@ export function App() {
           }}
         />
 
-        <StoryBuildup onSelectSaga={setSelectedSagaId} />
+        <div className="max-w-[1680px] mx-auto px-4 sm:px-6 flex justify-center gap-6">
+          <SponsorRail side="left" />
 
-        <CrewShowcase onJumpToEpisode={handleJumpToEpisode} />
+          <div className="flex-1 min-w-0">
+            <StoryBuildup onSelectSaga={setSelectedSagaId} />
 
-        <SagaNavigator
-          selectedSagaId={selectedSagaId}
-          onSelectSaga={setSelectedSagaId}
-          watchedSet={watchedSet}
-          canonOnlyMode={canonOnlyMode}
-          onMarkSaga={(start, end, markWatched) => {
-            markEpisodeRange(start, end, markWatched, canonOnlyMode);
-            if (markWatched) {
-              showCelebration({
-                kind: 'saga',
-                title: 'Saga Completed!',
-                subtitle: `Episodes ${start}–${end} stamped in your Logbook!`,
-                image: 'assets/drive/characters/luffy.png',
-              });
-            }
-          }}
-        />
+            <CrewShowcase onJumpToEpisode={handleJumpToEpisode} />
 
-        <section
-          id="timeline"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6"
-        >
-          <div className="space-y-1.5">
-            <div
-              className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider"
-              style={{ color: 'var(--info)' }}
+            <SagaNavigator
+              selectedSagaId={selectedSagaId}
+              onSelectSaga={setSelectedSagaId}
+              watchedSet={watchedSet}
+              canonOnlyMode={canonOnlyMode}
+              onMarkSaga={(start, end, markWatched) => {
+                markEpisodeRange(start, end, markWatched, canonOnlyMode);
+                if (markWatched) {
+                  showCelebration({
+                    kind: 'saga',
+                    title: 'Saga Completed!',
+                    subtitle: `Episodes ${start}–${end} stamped in your Logbook!`,
+                    image: 'assets/drive/characters/luffy.png',
+                  });
+                }
+              }}
+            />
+
+            <section
+              id="timeline"
+              className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-ocean-border/70 space-y-6"
             >
-              <Compass className="w-3.5 h-3.5" />
-              <span>Episode Log</span>
-            </div>
-            <h2
-              className="font-heading text-2xl sm:text-3xl font-bold"
-              style={{ color: 'var(--text)' }}
-            >
-              Chronological Episode &amp; Arc Timeline
-            </h2>
-            <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-              Expand any arc to track individual episodes, inspect canon/filler tags, and
-              follow movie placement along the Grand Line.
-            </p>
+              <div className="space-y-1.5">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-parchment">
+                  Chronological Episode &amp; Arc Timeline
+                </h2>
+                <p className="text-sm text-slate-400">
+                  Expand any arc to track individual episodes, inspect canon/filler tags, and
+                  follow movie placement along the Grand Line.
+                </p>
+              </div>
+
+              <TimelineControls
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                contentFilter={contentFilter}
+                onContentFilterChange={setContentFilter}
+                watchOrderMode={progress.watchOrderMode}
+                onWatchOrderChange={setWatchOrderMode}
+                milestonesOnly={milestonesOnly}
+                onToggleMilestonesOnly={() => setMilestonesOnly((v) => !v)}
+                onJumpToEpisode={handleJumpToEpisode}
+                maxEpisode={TOTAL_EPISODES}
+              />
+
+              <ArcTimeline
+                selectedSagaId={selectedSagaId}
+                searchQuery={searchQuery}
+                contentFilter={contentFilter}
+                watchOrderMode={progress.watchOrderMode}
+                milestonesOnly={milestonesOnly}
+                watchedSet={watchedSet}
+                watchedMoviesSet={watchedMoviesSet}
+                spoilerProtection={progress.spoilerProtection}
+                highestWatchedEpisode={highestWatchedEpisode}
+                focusedArcId={focusedArcId}
+                onToggleEpisode={handleToggleEpisodeWithToast}
+                onMarkArc={(start, end, watched) => {
+                  markEpisodeRange(start, end, watched, canonOnlyMode);
+                  if (watched) {
+                    showCelebration({
+                      kind: 'arc',
+                      title: 'Arc Cleared!',
+                      subtitle: `Episodes ${start}–${end} marked watched!`,
+                      image: 'assets/drive/jolly-rogers/straw-hat-pirates.png',
+                    });
+                  }
+                }}
+                onToggleMovie={handleToggleMovieWithToast}
+                onOpenEpisode={(ep) => {
+                  setActiveMovie(null);
+                  setActiveEpisode(ep);
+                }}
+                onOpenMovie={(m) => {
+                  setActiveEpisode(null);
+                  setActiveMovie(m);
+                }}
+              />
+            </section>
+
+            <MoviesSection
+              watchedMoviesSet={watchedMoviesSet}
+              onToggleMovie={handleToggleMovieWithToast}
+              onOpenMovie={(m) => {
+                setActiveEpisode(null);
+                setActiveMovie(m);
+              }}
+            />
           </div>
 
-          <TimelineControls
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-            contentFilter={contentFilter}
-            onContentFilterChange={setContentFilter}
-            watchOrderMode={progress.watchOrderMode}
-            onWatchOrderChange={setWatchOrderMode}
-            milestonesOnly={milestonesOnly}
-            onToggleMilestonesOnly={() => setMilestonesOnly((v) => !v)}
-            onJumpToEpisode={handleJumpToEpisode}
-            maxEpisode={TOTAL_EPISODES}
-          />
-
-          <ArcTimeline
-            selectedSagaId={selectedSagaId}
-            searchQuery={searchQuery}
-            contentFilter={contentFilter}
-            watchOrderMode={progress.watchOrderMode}
-            milestonesOnly={milestonesOnly}
-            watchedSet={watchedSet}
-            watchedMoviesSet={watchedMoviesSet}
-            spoilerProtection={progress.spoilerProtection}
-            highestWatchedEpisode={highestWatchedEpisode}
-            focusedArcId={focusedArcId}
-            onToggleEpisode={handleToggleEpisodeWithToast}
-            onMarkArc={(start, end, watched) => {
-              markEpisodeRange(start, end, watched, canonOnlyMode);
-              if (watched) {
-                showCelebration({
-                  kind: 'arc',
-                  title: 'Arc Cleared!',
-                  subtitle: `Episodes ${start}–${end} marked watched!`,
-                  image: 'assets/drive/jolly-rogers/straw-hat-pirates.png',
-                });
-              }
-            }}
-            onToggleMovie={handleToggleMovieWithToast}
-            onOpenEpisode={(ep) => {
-              setActiveMovie(null);
-              setActiveEpisode(ep);
-            }}
-            onOpenMovie={(m) => {
-              setActiveEpisode(null);
-              setActiveMovie(m);
-            }}
-          />
-        </section>
-
-        <MoviesSection
-          watchedMoviesSet={watchedMoviesSet}
-          onToggleMovie={handleToggleMovieWithToast}
-          onOpenMovie={(m) => {
-            setActiveEpisode(null);
-            setActiveMovie(m);
-          }}
-        />
+          <SponsorRail side="right" />
+        </div>
       </main>
 
-      <footer
-        className="border-t py-8"
-        style={{
-          backgroundColor: 'var(--surface)',
-          borderColor: 'var(--border)',
-        }}
-      >
-        <div
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"
-          style={{ color: 'var(--text-muted)' }}
-        >
-          <div className="flex items-center gap-2 font-semibold" style={{ color: 'var(--text)' }}>
-            <Anchor className="w-4 h-4" style={{ color: 'var(--primary)' }} />
-            <span>GrandLine Timeline — Every Episode. Every Adventure. One Grand Journey.</span>
+      <footer className="border-t border-ocean-border bg-ocean-deep/90 py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <div className="flex items-center gap-2 text-parchment font-display font-semibold">
+            <Anchor className="w-4 h-4 text-gold" />
+            <span>GRANDLINE TIMELINE — Every Episode. Every Adventure. One Grand Journey.</span>
           </div>
-          <div className="tabular-nums">
-            Story &amp; characters are as per the One Piece Anime (not manga) · Progress saved locally ·{' '}
-            {TOTAL_EPISODES} episodes indexed
+          <div>
+            Story &amp; characters are as per the One Piece Anime (not manga) · Progress saved locally · {TOTAL_EPISODES} episodes indexed
           </div>
         </div>
       </footer>

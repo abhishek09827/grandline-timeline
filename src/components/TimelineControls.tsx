@@ -24,11 +24,27 @@ const FILTER_OPTIONS: { value: TimelineFilterType; label: string }[] = [
   { value: 'optional', label: 'Movies & Specials' },
 ];
 
-const WATCH_ORDER_OPTIONS: { value: WatchOrderMode; label: string }[] = [
-  { value: 'chronological', label: 'Chronological (Full)' },
-  { value: 'canon-only', label: 'Canon Only (No Filler)' },
-  { value: 'canon-plus-movies', label: 'Canon + Movies' },
-  { value: 'release', label: 'Broadcast Order' },
+const WATCH_ORDER_OPTIONS: { value: WatchOrderMode; label: string; hint: string }[] = [
+  {
+    value: 'chronological',
+    label: 'Chronological (Full)',
+    hint: 'All episodes + inline movie placements',
+  },
+  {
+    value: 'canon-only',
+    label: 'Canon Only (No Filler)',
+    hint: 'Skips filler and recap episodes',
+  },
+  {
+    value: 'canon-plus-movies',
+    label: 'Canon + Movies',
+    hint: 'Canon episodes with theatrical films',
+  },
+  {
+    value: 'release',
+    label: 'Broadcast Order',
+    hint: 'Standard TV episode order',
+  },
 ];
 
 export function TimelineControls({
@@ -55,33 +71,24 @@ export function TimelineControls({
   };
 
   return (
-    <div className="map-card p-4 sm:p-5 space-y-4">
+    <div className="rounded-xl bg-ocean-panel/90 border border-ocean-border p-4 sm:p-5 space-y-4">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-center">
         {/* Search Input */}
         <div className="lg:col-span-5 relative">
-          <Search
-            className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-            style={{ color: 'var(--text-muted)' }}
-          />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search episodes, arcs, characters, locations, movies..."
-            className="w-full min-h-[44px] pl-10 pr-10 py-2.5 rounded-lg border text-sm"
-            style={{
-              backgroundColor: 'var(--surface-2)',
-              borderColor: 'var(--border)',
-              color: 'var(--text)',
-            }}
+            className="w-full pl-10 pr-9 py-2.5 rounded-lg bg-ocean-deep border border-ocean-border focus:border-gold/70 focus:outline-none text-sm text-parchment placeholder:text-slate-500"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange('')}
               aria-label="Clear search"
-              className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
-              style={{ color: 'var(--text-muted)' }}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-parchment cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -90,23 +97,14 @@ export function TimelineControls({
 
         {/* Watch Order Mode */}
         <div className="lg:col-span-4 flex items-center gap-2">
-          <label
-            htmlFor="watch-order-select"
-            className="text-xs font-semibold shrink-0"
-            style={{ color: 'var(--text-muted)' }}
-          >
+          <label htmlFor="watch-order-select" className="text-xs font-medium text-slate-400 shrink-0">
             Watch Order:
           </label>
           <select
             id="watch-order-select"
             value={watchOrderMode}
             onChange={(e) => onWatchOrderChange(e.target.value as WatchOrderMode)}
-            className="w-full min-h-[44px] px-3 py-2 rounded-lg border text-xs sm:text-sm cursor-pointer"
-            style={{
-              backgroundColor: 'var(--surface-2)',
-              borderColor: 'var(--border)',
-              color: 'var(--text)',
-            }}
+            className="w-full px-3 py-2.5 rounded-lg bg-ocean-deep border border-ocean-border focus:border-gold/70 focus:outline-none text-xs sm:text-sm text-parchment cursor-pointer"
           >
             {WATCH_ORDER_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -125,21 +123,11 @@ export function TimelineControls({
             value={jumpInput}
             onChange={(e) => setJumpInput(e.target.value)}
             placeholder={`Jump to EP (1–${maxEpisode})`}
-            className="w-full min-h-[44px] px-3 py-2 rounded-lg border text-xs sm:text-sm tabular-nums"
-            style={{
-              backgroundColor: 'var(--surface-2)',
-              borderColor: 'var(--border)',
-              color: 'var(--text)',
-            }}
+            className="w-full px-3 py-2.5 rounded-lg bg-ocean-deep border border-ocean-border focus:border-ocean-sky/70 focus:outline-none text-xs sm:text-sm text-parchment placeholder:text-slate-500"
           />
           <button
             type="submit"
-            className="min-h-[44px] min-w-[48px] px-3.5 py-2 rounded-lg border text-xs font-semibold shrink-0 transition-colors cursor-pointer hover:bg-[var(--info-soft)]"
-            style={{
-              backgroundColor: 'var(--surface)',
-              borderColor: 'var(--info)',
-              color: 'var(--info)',
-            }}
+            className="px-3.5 py-2.5 rounded-lg bg-ocean-navy hover:bg-ocean-border border border-ocean-border text-xs font-semibold text-ocean-sky shrink-0 transition-colors cursor-pointer"
           >
             Go
           </button>
@@ -147,15 +135,9 @@ export function TimelineControls({
       </div>
 
       {/* Filter Pills */}
-      <div
-        className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t"
-        style={{ borderColor: 'var(--border)' }}
-      >
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-ocean-border/60">
         <div className="flex flex-wrap items-center gap-2">
-          <span
-            className="text-xs font-medium flex items-center gap-1 mr-1"
-            style={{ color: 'var(--text-muted)' }}
-          >
+          <span className="text-xs text-slate-400 flex items-center gap-1 mr-1">
             <Filter className="w-3.5 h-3.5" />
             Filter:
           </span>
@@ -166,20 +148,11 @@ export function TimelineControls({
                 key={opt.value}
                 type="button"
                 onClick={() => onContentFilterChange(opt.value)}
-                className="min-h-[38px] px-3.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer"
-                style={
+                className={`px-3 py-1 rounded-full text-xs font-medium border transition-all cursor-pointer ${
                   active
-                    ? {
-                        backgroundColor: 'var(--info-soft)',
-                        borderColor: 'var(--info)',
-                        color: 'var(--info)',
-                      }
-                    : {
-                        backgroundColor: 'var(--surface-2)',
-                        borderColor: 'var(--border)',
-                        color: 'var(--text-muted)',
-                      }
-                }
+                    ? 'bg-gold/20 border-gold text-gold-bright'
+                    : 'bg-ocean-deep border-ocean-border text-slate-300 hover:border-ocean-sky/50'
+                }`}
               >
                 {opt.label}
               </button>
@@ -190,20 +163,11 @@ export function TimelineControls({
         <button
           type="button"
           onClick={onToggleMilestonesOnly}
-          className="min-h-[38px] px-3.5 py-1 rounded-full text-xs font-semibold border flex items-center gap-1.5 transition-colors cursor-pointer"
-          style={
+          className={`px-3 py-1 rounded-full text-xs font-medium border flex items-center gap-1.5 transition-all cursor-pointer ${
             milestonesOnly
-              ? {
-                  backgroundColor: 'var(--primary)',
-                  borderColor: 'var(--primary)',
-                  color: 'var(--primary-fg)',
-                }
-              : {
-                  backgroundColor: 'var(--surface-2)',
-                  borderColor: 'var(--border)',
-                  color: 'var(--text-muted)',
-                }
-          }
+              ? 'bg-gold text-ocean-deep border-gold font-semibold'
+              : 'bg-ocean-deep border-ocean-border text-slate-300 hover:border-gold/50'
+          }`}
         >
           <Star className="w-3.5 h-3.5" />
           Key Milestones Only
