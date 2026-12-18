@@ -4,7 +4,7 @@ import { SAGAS } from '../data/sagas';
 import { getBountyRank } from '../data/visualAssets';
 import type { Arc, Episode, Saga, WatchOrderMode } from '../types/timeline';
 import { getTypeBadgeStyle } from '../utils/timelineHelpers';
-import { StaticLogPose } from './LogPose3D';
+import { StaticLogPose } from './StaticLogPose';
 
 const LogPose3D = lazy(() => import('./LogPose3D'));
 
