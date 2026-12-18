@@ -90,56 +90,58 @@ export function MoviesSection({
               <button
                 type="button"
                 onClick={() => onOpenMovie(item)}
-                className="text-left space-y-2.5 cursor-pointer"
+                className="text-left space-y-2.5 cursor-pointer flex-1 flex flex-col justify-between w-full"
               >
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span
-                    className="font-semibold uppercase tracking-wider tabular-nums"
-                    style={{ color: 'var(--info-text)' }}
-                  >
-                    {item.kind === 'movie' ? `Film #${item.number}` : 'TV Special'} ·{' '}
-                    {item.releaseYear}
-                  </span>
-                  <span
-                    className="px-2 py-0.5 rounded-full border font-semibold tabular-nums"
-                    style={{
-                      backgroundColor: 'var(--surface-2)',
-                      borderColor: 'var(--border)',
-                      color: 'var(--text)',
-                    }}
-                  >
-                    After EP {item.watchAfterEpisode}
-                  </span>
-                </div>
+                <div className="space-y-2.5 w-full">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span
+                      className="font-semibold uppercase tracking-wider tabular-nums"
+                      style={{ color: 'var(--info-text)' }}
+                    >
+                      {item.kind === 'movie' ? `Film #${item.number}` : 'TV Special'} ·{' '}
+                      {item.releaseYear}
+                    </span>
+                    <span
+                      className="px-2 py-0.5 rounded-full border font-semibold tabular-nums"
+                      style={{
+                        backgroundColor: 'var(--surface-2)',
+                        borderColor: 'var(--border)',
+                        color: 'var(--text)',
+                      }}
+                    >
+                      After EP {item.watchAfterEpisode}
+                    </span>
+                  </div>
 
-                <div className="flex items-center gap-3">
-                  <img
-                    src={charVisual.img}
-                    alt={charVisual.name}
-                    loading="lazy"
-                    className="w-12 h-14 object-contain rounded-lg border p-0.5 shrink-0"
-                    style={{
-                      backgroundColor: 'var(--surface-2)',
-                      borderColor: 'var(--border)',
-                    }}
-                  />
-                  <h3
-                    className="text-base font-bold leading-snug"
-                    style={{ color: 'var(--text)' }}
-                  >
-                    {item.title}
-                  </h3>
-                </div>
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={charVisual.img}
+                      alt={charVisual.name}
+                      loading="lazy"
+                      className="w-12 h-14 object-contain rounded-lg border p-0.5 shrink-0"
+                      style={{
+                        backgroundColor: 'var(--surface-2)',
+                        borderColor: 'var(--border)',
+                      }}
+                    />
+                    <h3
+                      className="text-base font-bold leading-snug"
+                      style={{ color: 'var(--text)' }}
+                    >
+                      {item.title}
+                    </h3>
+                  </div>
 
-                <p
-                  className="text-xs line-clamp-2 leading-relaxed"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  {item.synopsis}
-                </p>
+                  <p
+                    className="text-xs line-clamp-2 leading-relaxed"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    {item.synopsis}
+                  </p>
+                </div>
 
                 <div
-                  className="surface-nested px-2.5 py-1.5 text-[11px]"
+                  className="surface-nested px-2.5 py-1.5 text-[11px] w-full"
                   style={{ color: 'var(--text-muted)' }}
                 >
                   {item.placementNote}

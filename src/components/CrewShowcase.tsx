@@ -219,8 +219,8 @@ export function CrewShowcase({ onJumpToEpisode }: CrewShowcaseProps) {
         </div>
       </div>
 
-      {/* Character Selector Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-10 gap-2.5">
+      {/* Character Selector Grid (balanced auto-fill so small & large crews align cleanly) */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-[repeat(auto-fill,minmax(112px,1fr))] gap-3">
         {activeCrew.characters.map((member) => {
           const isSelected = member.id === activeChar.id;
           return (

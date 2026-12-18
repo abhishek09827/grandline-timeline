@@ -537,13 +537,13 @@ export function ArcTimeline({
                               src={arcArtwork}
                               alt={arc.name}
                               loading="lazy"
-                              className="w-full h-full object-cover opacity-75"
+                              className="w-full h-full object-cover opacity-90"
                             />
                             <div
                               className="absolute inset-0"
                               style={{
                                 background:
-                                  'linear-gradient(to top, rgba(13, 27, 46, 0.92) 0%, rgba(13, 27, 46, 0.25) 70%, transparent 100%)',
+                                  'linear-gradient(to top, rgba(16, 32, 54, 0.8) 0%, rgba(16, 32, 54, 0.15) 65%, transparent 100%)',
                               }}
                             />
                           </div>
@@ -620,13 +620,13 @@ export function ArcTimeline({
                               </div>
                             </button>
 
-                            <div className="flex items-center gap-2.5 shrink-0 self-start">
+                            <div className="flex items-center gap-3 shrink-0 self-start sm:self-center">
                               <img
                                 src={charRender.img}
                                 alt={charRender.name}
                                 title={charRender.name}
                                 loading="lazy"
-                                className="w-14 h-14 object-contain rounded-lg border p-1"
+                                className="w-12 h-14 object-contain rounded-lg border p-1"
                                 style={{
                                   backgroundColor: 'var(--surface-2)',
                                   borderColor: 'var(--border)',

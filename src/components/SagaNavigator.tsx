@@ -96,11 +96,11 @@ export function SagaNavigator({
                   onSelectSaga(isSelected ? null : saga.id);
                   document.getElementById('timeline')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="text-left cursor-pointer w-full"
+                className="text-left cursor-pointer w-full flex-1 flex flex-col"
               >
                 {visuals && (
                   <div
-                    className="relative h-28 w-full overflow-hidden border-b"
+                    className="relative h-28 w-full overflow-hidden border-b shrink-0"
                     style={{
                       backgroundColor: 'var(--bg)',
                       borderColor: 'var(--border-subtle)',
@@ -110,13 +110,13 @@ export function SagaNavigator({
                       src={visuals.cover}
                       alt={saga.name}
                       loading="lazy"
-                      className="w-full h-full object-cover opacity-75 group-hover:scale-105 group-hover:opacity-90 transition-all duration-300"
+                      className="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition-all duration-300"
                     />
                     <div
                       className="absolute inset-0"
                       style={{
                         background:
-                          'linear-gradient(to top, rgba(13, 27, 46, 0.9) 0%, rgba(13, 27, 46, 0.25) 60%, transparent 100%)',
+                          'linear-gradient(to top, rgba(16, 32, 54, 0.82) 0%, rgba(16, 32, 54, 0.12) 55%, transparent 100%)',
                       }}
                     />
                     <img
