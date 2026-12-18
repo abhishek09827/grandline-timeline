@@ -21,26 +21,47 @@ export function VoyageToast({ toast, onDismiss }: VoyageToastProps) {
       key={toast.id}
       className="fixed bottom-5 right-5 z-50 max-w-sm w-[calc(100%-2.5rem)] animate-toast-pop"
     >
-      <div className="rounded-xl bg-ocean-panel/95 backdrop-blur-md border border-gold/70 shadow-2xl p-3.5 flex items-center gap-3.5 gold-glow">
-        <div className="w-12 h-12 rounded-lg bg-ocean-deep border border-ocean-border flex items-center justify-center shrink-0 overflow-hidden">
+      <div
+        className="surface-card p-3.5 flex items-center gap-3.5"
+        style={{ borderColor: 'var(--success)' }}
+      >
+        <div
+          className="w-12 h-12 rounded-lg border flex items-center justify-center shrink-0 overflow-hidden"
+          style={{
+            backgroundColor: 'var(--surface-2)',
+            borderColor: 'var(--border)',
+          }}
+        >
           {toast.image ? (
             <img
               src={toast.image}
               alt=""
-              className="w-11 h-11 object-contain animate-stamp-slam"
+              className="w-10 h-10 object-contain animate-stamp-slam"
             />
           ) : toast.kind === 'saga' || toast.kind === 'arc' ? (
-            <Award className="w-6 h-6 text-gold-bright animate-stamp-slam" />
+            <Award
+              className="w-6 h-6 animate-stamp-slam"
+              style={{ color: 'var(--gold)' }}
+            />
           ) : (
-            <CheckCircle2 className="w-6 h-6 text-emerald-400 animate-stamp-slam" />
+            <CheckCircle2
+              className="w-6 h-6 animate-stamp-slam"
+              style={{ color: 'var(--success)' }}
+            />
           )}
         </div>
 
         <div className="flex-1 min-w-0">
-          <div className="font-display text-xs font-bold uppercase tracking-wider text-gold-bright truncate">
+          <div
+            className="text-xs font-bold uppercase tracking-wider truncate"
+            style={{ color: 'var(--success-text)' }}
+          >
             {toast.title}
           </div>
-          <div className="text-xs text-slate-200 truncate mt-0.5">
+          <div
+            className="text-xs truncate mt-0.5"
+            style={{ color: 'var(--text-muted)' }}
+          >
             {toast.subtitle}
           </div>
         </div>
@@ -49,7 +70,8 @@ export function VoyageToast({ toast, onDismiss }: VoyageToastProps) {
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss notification"
-          className="p-1 text-slate-400 hover:text-parchment cursor-pointer shrink-0"
+          className="min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer shrink-0"
+          style={{ color: 'var(--text-muted)' }}
         >
           <X className="w-4 h-4" />
         </button>

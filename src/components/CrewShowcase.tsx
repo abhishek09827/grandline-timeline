@@ -83,25 +83,32 @@ export function CrewShowcase({ onJumpToEpisode }: CrewShowcaseProps) {
   return (
     <section
       id="crews"
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-2 space-y-5"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t space-y-6 animate-fade-up animate-delay-3"
+      style={{ borderColor: 'var(--border-subtle)' }}
     >
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-ocean-sky">
-            <Users className="w-3.5 h-3.5 text-gold-bright" />
-            <span>Crews &amp; Factions of the Grand Line</span>
-          </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-parchment">
-            {activeCrew.name}
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-300">
-            {activeCrew.subtitle} ·{' '}
-            <span className="text-ocean-sky">Anime progression (not manga)</span>
-          </p>
+      <div className="space-y-2">
+        <div
+          className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider"
+          style={{ color: 'var(--info-text)' }}
+        >
+          <Users className="w-3.5 h-3.5" />
+          <span>Crews &amp; Factions of the Grand Line</span>
         </div>
+        <h2
+          className="text-2xl sm:text-3xl font-bold tracking-tight"
+          style={{ color: 'var(--text)' }}
+        >
+          {activeCrew.name}
+        </h2>
+        <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+          {activeCrew.subtitle} ·{' '}
+          <span className="font-medium" style={{ color: 'var(--info-text)' }}>
+            Anime progression (not manga)
+          </span>
+        </p>
       </div>
 
-      {/* Crew / Faction Tabs with Real Drive Jolly Rogers */}
+      {/* Crew / Faction Tabs */}
       <div className="flex flex-wrap gap-2">
         {ALL_CREWS.map((crew) => {
           const isActive = crew.id === activeCrew.id;
@@ -110,20 +117,29 @@ export function CrewShowcase({ onJumpToEpisode }: CrewShowcaseProps) {
               key={crew.id}
               type="button"
               onClick={() => handleSelectCrew(crew.id)}
-              className={`px-3 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
+              className="min-h-[44px] px-3.5 py-2 rounded-lg border text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer active:scale-[0.98]"
+              style={
                 isActive
-                  ? 'bg-ocean-panel border-gold-bright text-parchment gold-glow'
-                  : 'bg-ocean-navy/85 border-ocean-border text-slate-300 hover:border-ocean-sky/60'
-              }`}
+                  ? {
+                      backgroundColor: 'var(--surface-3)',
+                      borderColor: 'var(--info)',
+                      color: 'var(--text)',
+                    }
+                  : {
+                      backgroundColor: 'var(--surface-1)',
+                      borderColor: 'var(--border)',
+                      color: 'var(--text-muted)',
+                    }
+              }
             >
               <img
                 src={crew.jollyRoger}
-                alt={crew.name}
+                alt=""
                 className="w-5 h-5 object-contain"
                 loading="lazy"
               />
               <span>{crew.name}</span>
-              <span className="text-[10px] text-slate-400">
+              <span className="text-[11px] tabular-nums opacity-75">
                 ({crew.characters.length})
               </span>
             </button>
@@ -131,9 +147,15 @@ export function CrewShowcase({ onJumpToEpisode }: CrewShowcaseProps) {
         })}
       </div>
 
-      {/* Prominent Animated Character Spotlight Stage */}
-      <div className="rounded-2xl bg-gradient-to-r from-ocean-panel/95 via-ocean-navy/95 to-ocean-panel/95 border border-gold/40 p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center shadow-xl overflow-hidden relative">
-        <div className="md:col-span-4 flex items-center justify-center relative min-h-[170px] bg-ocean-deep/60 rounded-xl border border-ocean-border/80 overflow-hidden">
+      {/* Character Spotlight Stage */}
+      <div className="surface-card p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center overflow-hidden relative">
+        <div
+          className="md:col-span-4 flex items-center justify-center relative min-h-[175px] rounded-xl border overflow-hidden"
+          style={{
+            backgroundColor: 'var(--surface-2)',
+            borderColor: 'var(--border)',
+          }}
+        >
           <img
             src={activeCrew.jollyRoger}
             alt=""
@@ -143,7 +165,7 @@ export function CrewShowcase({ onJumpToEpisode }: CrewShowcaseProps) {
             key={`${activeChar.id}-${animTriggerCount}`}
             src={activeChar.driveRender}
             alt={activeChar.name}
-            className={`relative z-10 h-40 w-36 object-contain object-bottom drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)] ${move.animClass}`}
+            className={`relative z-10 h-40 w-36 object-contain object-bottom drop-shadow-lg ${move.animClass}`}
           />
           <SignatureMoveEffect
             characterId={activeChar.id}
@@ -152,21 +174,36 @@ export function CrewShowcase({ onJumpToEpisode }: CrewShowcaseProps) {
         </div>
 
         <div className="md:col-span-8 space-y-3">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-2.5 py-1 rounded-full bg-gold/20 border border-gold/60 text-xs font-bold text-gold-bright flex items-center gap-1.5 animate-stamp-slam" key={`move-${activeChar.id}-${animTriggerCount}`}>
-              <Sparkles className="w-3.5 h-3.5" />
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              key={`move-${activeChar.id}-${animTriggerCount}`}
+              className="px-2.5 py-1 rounded-full border text-xs font-semibold flex items-center gap-1.5 animate-stamp-slam"
+              style={{
+                backgroundColor: 'var(--surface-2)',
+                borderColor: 'var(--border)',
+                color: 'var(--text)',
+              }}
+            >
+              <Sparkles className="w-3.5 h-3.5" style={{ color: 'var(--gold)' }} />
               {move.moveName}
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-ocean-deep border border-ocean-border text-xs text-ocean-sky font-medium">
+            <span
+              className="px-2.5 py-1 rounded-full border text-xs font-semibold"
+              style={{
+                backgroundColor: 'var(--info-soft)',
+                borderColor: 'var(--info)',
+                color: 'var(--info-text)',
+              }}
+            >
               {activeChar.role}
             </span>
           </div>
 
-          <h3 className="font-display text-2xl font-bold text-parchment">
+          <h3 className="text-2xl font-bold" style={{ color: 'var(--text)' }}>
             {activeChar.name}
           </h3>
 
-          <p className="text-sm text-slate-200 italic">
+          <p className="text-sm italic" style={{ color: 'var(--text-muted)' }}>
             “{activeChar.quote}”
           </p>
 
@@ -174,7 +211,7 @@ export function CrewShowcase({ onJumpToEpisode }: CrewShowcaseProps) {
             <button
               type="button"
               onClick={() => onJumpToEpisode(activeChar.episode)}
-              className="px-3.5 py-2 rounded-lg bg-ocean-deep hover:bg-ocean-border border border-ocean-sky/50 text-ocean-sky font-semibold text-xs cursor-pointer transition-colors"
+              className="btn-secondary text-xs tabular-nums"
             >
               Jump to First Appearance (EP {activeChar.episode})
             </button>
@@ -191,13 +228,27 @@ export function CrewShowcase({ onJumpToEpisode }: CrewShowcaseProps) {
               key={member.id}
               type="button"
               onClick={() => handleSelectChar(member.id)}
-              className={`group rounded-xl border p-2.5 text-center transition-all duration-200 cursor-pointer flex flex-col items-center gap-2 ${
+              className="group surface-hover rounded-xl border p-2.5 text-center cursor-pointer flex flex-col items-center gap-2 min-h-[44px]"
+              style={
                 isSelected
-                  ? 'bg-ocean-panel border-gold-bright -translate-y-1 gold-glow'
-                  : 'bg-ocean-navy/85 border-ocean-border hover:border-ocean-sky/60 hover:-translate-y-0.5'
-              }`}
+                  ? {
+                      backgroundColor: 'var(--surface-3)',
+                      borderColor: 'var(--info)',
+                      boxShadow: 'var(--shadow-card)',
+                    }
+                  : {
+                      backgroundColor: 'var(--surface-1)',
+                      borderColor: 'var(--border)',
+                    }
+              }
             >
-              <div className="relative w-16 h-20 rounded-lg bg-gradient-to-b from-ocean-deep to-ocean-navy border border-ocean-border overflow-hidden flex items-end justify-center pt-1">
+              <div
+                className="relative w-16 h-20 rounded-lg border overflow-hidden flex items-end justify-center pt-1"
+                style={{
+                  backgroundColor: 'var(--surface-2)',
+                  borderColor: 'var(--border-subtle)',
+                }}
+              >
                 <img
                   src={member.driveRender}
                   alt={member.name}
@@ -206,10 +257,16 @@ export function CrewShowcase({ onJumpToEpisode }: CrewShowcaseProps) {
                 />
               </div>
               <div className="space-y-0.5 min-w-0 w-full">
-                <div className="font-display text-xs font-bold text-parchment truncate">
+                <div
+                  className="text-xs font-bold truncate"
+                  style={{ color: 'var(--text)' }}
+                >
                   {member.name}
                 </div>
-                <div className="text-[10px] text-ocean-sky truncate">
+                <div
+                  className="text-[11px] font-medium truncate"
+                  style={{ color: 'var(--text-muted)' }}
+                >
                   {member.role}
                 </div>
               </div>
