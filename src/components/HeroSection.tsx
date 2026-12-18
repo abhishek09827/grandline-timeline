@@ -1,8 +1,12 @@
 import { ArrowRight, CheckCircle2, Compass, MapPin, Play } from 'lucide-react';
+import { lazy, Suspense } from 'react';
 import { SAGAS } from '../data/sagas';
 import { getBountyRank } from '../data/visualAssets';
 import type { Arc, Episode, Saga, WatchOrderMode } from '../types/timeline';
 import { getTypeBadgeStyle } from '../utils/timelineHelpers';
+import { StaticLogPose } from './LogPose3D';
+
+const LogPose3D = lazy(() => import('./LogPose3D'));
 
 interface HeroSectionProps {
   stats: {
@@ -94,22 +98,27 @@ export function HeroSection({
               <span>Anime-Only Timeline (Not Manga) · 1,122 Episodes · 11 Sagas</span>
             </div>
 
-            <div className="space-y-2">
-              <h1
-                className="font-display font-extrabold tracking-wide leading-none"
-                style={{
-                  color: 'var(--text)',
-                  fontSize: 'clamp(2.5rem, 4.5vw, 3.75rem)',
-                }}
-              >
-                ONE PIECE
-              </h1>
-              <p
-                className="text-xl sm:text-2xl font-semibold tracking-tight"
-                style={{ color: 'var(--info-text)' }}
-              >
-                The Grand Line Timeline
-              </p>
+            <div className="flex items-center gap-4 sm:gap-5">
+              <Suspense fallback={<StaticLogPose />}>
+                <LogPose3D />
+              </Suspense>
+              <div className="space-y-2">
+                <h1
+                  className="font-display font-extrabold tracking-wide leading-none"
+                  style={{
+                    color: 'var(--text)',
+                    fontSize: 'clamp(2.5rem, 4.5vw, 3.75rem)',
+                  }}
+                >
+                  ONE PIECE
+                </h1>
+                <p
+                  className="text-xl sm:text-2xl font-semibold tracking-tight"
+                  style={{ color: 'var(--info-text)' }}
+                >
+                  The Grand Line Timeline
+                </p>
+              </div>
             </div>
 
             <p
